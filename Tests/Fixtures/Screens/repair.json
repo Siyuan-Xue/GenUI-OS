@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "id": "repair",
+  "name": "维修",
+  "locale": "zh-Hans",
+  "title": "修水龙头",
+  "understanding": [
+    { "id": "way", "value": "上门维修" },
+    { "id": "when", "value": "tonight", "filter": { "list": "workers", "facet": "when" }, "options": [
+      { "value": "tonight", "label": "今晚" },
+      { "value": "tomorrow", "label": "明天上午" }
+    ] }
+  ],
+  "components": [
+    { "id": "workers", "type": "list", "region": "main", "props": {
+      "selection": "single", "selected": ["wang"],
+      "items": [
+        { "id": "wang", "title": "王师傅 · 30 分钟上门", "detail": "修过 312 次同类问题", "label": "王师傅", "rating": 4.9, "provider": "王师傅",
+          "price": { "amount": 80, "currency": "CNY" }, "priceSuffix": "起", "facets": { "when": "tonight" } },
+        { "id": "li", "title": "李师傅 · 20:30 上门", "detail": "含配件", "label": "李师傅", "rating": 4.8, "provider": "李师傅",
+          "price": { "amount": 65, "currency": "CNY" }, "priceSuffix": "起", "facets": { "when": "tonight" } },
+        { "id": "wang2", "title": "王师傅 · 09:00 上门", "detail": "修过 312 次同类问题", "label": "王师傅", "rating": 4.9, "provider": "王师傅",
+          "price": { "amount": 60, "currency": "CNY" }, "priceSuffix": "起", "facets": { "when": "tomorrow" } },
+        { "id": "li2", "title": "李师傅 · 10:30 上门", "detail": "含配件", "label": "李师傅", "rating": 4.8, "provider": "李师傅",
+          "price": { "amount": 65, "currency": "CNY" }, "priceSuffix": "起", "facets": { "when": "tomorrow" } }
+      ] } },
+    { "id": "valve", "type": "notice", "region": "main", "props": { "text": "先关掉水槽下面的阀门" } },
+    { "id": "photo", "type": "image", "region": "side", "props": { "asset": "photo", "alt": "正在滴水的水龙头", "marker": { "x": 0.5, "y": 0.42 } } },
+    { "id": "book", "type": "button", "props": {
+      "label": "约{workers.label}", "style": "primary",
+      "action": { "type": "confirm", "purpose": "booking", "target": "workers" } } }
+  ]
+}

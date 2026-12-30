@@ -1,0 +1,16 @@
+{
+  "note": "演示用的一周:用了 GenUI 一个星期的人,记忆大概是这样。全是编的,只放在内存里。days 是几天以前。",
+  "memory": [
+    { "text": "不太能吃辣", "days": 6 },
+    { "text": "坐飞机喜欢靠窗", "days": 4 },
+    { "text": "常和小周一起出门", "days": 2 },
+    { "text": "好像爱坐下午的航班", "days": 1 }
+  ],
+  "things": [
+    { "sample": "repair", "words": "水龙头漏水，今晚能修吗", "days": [5], "time": "19:12", "confirmed": true },
+    { "sample": "trip", "words": "杭州三天的钱，四个人平摊", "days": [2], "time": "21:20", "confirmed": true },
+    { "sample": "menu", "words": "看看这家吃什么", "days": [6, 4, 3, 1], "time": "12:20", "confirmed": true },
+    { "sample": "flights", "words": "后天下午飞上海", "days": [1], "time": "20:05", "understanding": { "date": "after" }, "confirmed": true,
+      "goal": { "name": "上海出差", "about": "后天去上海见客户，住一晚", "steps": [{ "title": "订机票", "state": "current" }, { "title": "订酒店", "state": "todo" }, { "title": "准备给客户看的", "state": "todo" }] } }
+  ]
+}

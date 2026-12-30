@@ -1,0 +1,16 @@
+{
+  "version": 1, "id": "tomorrow", "name": "明天", "locale": "zh-Hans", "title": "明天这样过，不赶",
+  "understanding": [
+    { "id": "run", "value": "想跑步", "words": "跑步" },
+    { "id": "night", "value": "晚上不排事", "words": "晚上" }
+  ],
+  "components": [
+    { "id": "day", "type": "schedule", "region": "main", "props": { "items": [
+      { "time": "07:00", "end": "07:40", "title": "沿湖跑 5 公里", "detail": "早上 14°，不晒", "symbol": "figure.run", "isNew": true },
+      { "time": "09:30", "end": "10:30", "title": "产品评审", "detail": "三楼会议室", "symbol": "person.3" },
+      { "time": "10:45", "end": "12:00", "title": "写论文第二节", "detail": "这段时间没有人找你", "symbol": "pencil.line", "isNew": true },
+      { "time": "15:00", "end": "15:30", "title": "牙医复查", "detail": "提前十分钟出门", "symbol": "cross.case" } ] } },
+    { "id": "why", "type": "text", "region": "main", "props": { "text": "论文放在评审以后：你上午写得最快。看完牙就不再排了。" } },
+    { "id": "add", "type": "button", "props": { "label": "把新的两件加进日历", "style": "primary", "action": { "type": "confirm", "purpose": "do", "target": "day" } } }
+  ]
+}

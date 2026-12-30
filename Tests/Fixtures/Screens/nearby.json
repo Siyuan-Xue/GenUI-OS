@@ -1,0 +1,7 @@
+{
+  "version": 1, "id": "nearby", "name": "附近", "locale": "zh-Hans", "title": "附近的咖啡馆",
+  "understanding": [],
+  "components": [
+    { "id": "map", "type": "map", "region": "main", "props": { "here": true, "find": "咖啡" } }
+  ]
+}

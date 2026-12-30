@@ -1,0 +1,8 @@
+{
+  "version": 1, "id": "here", "name": "我在哪", "locale": "zh-Hans", "title": "{here.place}",
+  "understanding": [],
+  "components": [
+    { "id": "map", "type": "map", "region": "main", "props": { "here": true } }
+  ],
+  "next": [ { "label": "附近的咖啡馆", "ask": "附近有没有咖啡馆" } ]
+}

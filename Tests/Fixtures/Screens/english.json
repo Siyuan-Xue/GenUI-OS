@@ -1,0 +1,47 @@
+{
+  "version": 1, "id": "english", "name": "Flights", "locale": "en",
+  "title": "To Shanghai {understanding.date}",
+  "understanding": [
+    { "id": "date", "value": "2026-11-17", "options": [
+      { "value": "2026-11-16", "label": "today" }, { "value": "2026-11-17", "label": "tomorrow" }, { "value": "2026-11-18", "label": "on Wednesday" } ] },
+    { "id": "route", "value": "Beijing → Shanghai" },
+    { "id": "mode", "value": "flight", "filter": { "list": "flights", "facet": "mode" }, "options": [
+      { "value": "flight", "label": "By plane" }, { "value": "train", "label": "High-speed rail" } ] },
+    { "id": "window", "value": "15-16", "changed": true, "filter": { "list": "flights", "facet": "window" }, "options": [
+      { "value": "any", "label": "Any time" }, { "value": "15-16", "label": "Leaving between 3 and 4 pm" } ] }
+  ],
+  "components": [
+    { "id": "days", "type": "calendar", "props": { "days": ["2026-11-16", "2026-11-17", "2026-11-18"], "selected": "2026-11-17", "understanding": "date" } },
+    { "id": "results", "type": "card" },
+    { "id": "tools", "type": "row", "parent": "results" },
+    { "id": "carrier", "type": "choice", "parent": "tools", "props": {
+      "options": [ { "value": "any", "label": "All airlines" }, { "value": "yuncheng", "label": "Yuncheng" }, { "value": "yuanfan", "label": "Yuanfan" } ],
+      "selected": "any", "filter": { "list": "flights", "facet": "carrier" } } },
+    { "id": "sort", "type": "button", "parent": "tools", "props": { "label": "Sort by price", "style": "secondary", "action": { "type": "sortByPrice", "target": "flights" } } },
+    { "id": "flights", "type": "list", "parent": "results", "props": {
+      "selection": "single", "selected": ["YC1221"], "lowestBadge": "Lowest price", "empty": "Nothing leaves at this time",
+      "items": [
+        { "id": "YF3345", "title": "15:05 — 17:20", "detail": "Yuanfan Airlines YF3345", "label": "15:05", "provider": "Yuanfan Airlines", "reference": "YF3345",
+          "price": { "amount": 760, "currency": "CNY" }, "facets": { "mode": "flight", "window": "15-16", "carrier": "yuanfan" } },
+        { "id": "YC1221", "title": "15:30 — 17:40", "detail": "Yuncheng Airlines YC1221", "label": "15:30", "provider": "Yuncheng Airlines", "reference": "YC1221",
+          "price": { "amount": 640, "currency": "CNY" }, "facets": { "mode": "flight", "window": "15-16", "carrier": "yuncheng" } },
+        { "id": "G17", "title": "14:00 — 18:28", "detail": "High-speed rail G17", "label": "14:00", "provider": "Rail", "reference": "G17",
+          "price": { "amount": 598, "currency": "CNY" }, "facets": { "mode": "train", "window": "afternoon", "carrier": "rail" } }
+      ] } },
+    { "id": "total", "type": "grid", "region": "side", "props": { "columns": 2 } },
+    { "id": "price", "type": "column", "parent": "total" },
+    { "id": "summary", "type": "priceSummary", "parent": "price", "props": { "list": "flights", "totalLabel": "Total" } },
+    { "id": "routeMap", "type": "map", "region": "more", "props": { "style": "route", "points": [
+      { "id": "beijing", "name": "Beijing", "latitude": 39.9, "longitude": 116.4 }, { "id": "shanghai", "name": "Shanghai", "latitude": 31.2, "longitude": 121.5 } ] } },
+    { "id": "score", "type": "rating", "region": "more", "props": { "value": 4.7, "detail": "from 1,286 travellers" } },
+    { "id": "bags", "type": "stepper", "parent": "total", "props": { "label": "Bags", "value": 1, "min": 0, "max": 2 } },
+    { "id": "line", "type": "divider", "parent": "about" },
+    { "id": "about", "type": "card", "region": "more" },
+    { "id": "aboutTitle", "type": "heading", "parent": "about", "props": { "text": "Good to know" } },
+    { "id": "aboutText", "type": "text", "parent": "about", "props": { "text": "Check-in closes 45 minutes before departure. One cabin bag is included.", "tone": "secondary" } },
+    { "id": "before", "type": "steps", "region": "more", "props": { "items": [
+      { "title": "Leave home", "detail": "13:10", "state": "current" }, { "title": "Be at the gate", "detail": "15:00", "state": "todo" } ] } },
+    { "id": "book", "type": "button", "props": { "label": "Book the {flights.label} flight", "style": "primary",
+      "action": { "type": "confirm", "purpose": "payment", "target": "flights" } } }
+  ]
+}

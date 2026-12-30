@@ -1,0 +1,11 @@
+{
+  "version": 1, "id": "login", "name": "登录", "locale": "zh-Hans", "title": "登录时发生了什么",
+  "understanding": [ { "id": "for", "value": "自己的小网站", "words": "小网站" } ],
+  "components": [
+    { "id": "view", "type": "choice", "region": "main", "props": { "options": [ { "value": "how", "label": "怎么回事" }, { "value": "code", "label": "写成代码" } ], "selected": "how" } },
+    { "id": "flow", "type": "diagram", "region": "main", "when": "view == 'how'", "props": { "nodes": [
+      { "id": "form", "title": "输入密码" }, { "id": "find", "title": "找到这个人" }, { "id": "check", "title": "对一对密码", "detail": "比的是打乱以后的样子" }, { "id": "in", "title": "发一张通行证" }, { "id": "out", "title": "说密码不对" } ],
+      "links": [ { "from": "form", "to": "find" }, { "from": "find", "to": "check" }, { "from": "check", "to": "in", "label": "对上了" }, { "from": "check", "to": "out", "label": "没对上" } ] } },
+    { "id": "code", "type": "document", "region": "main", "when": "view == 'code'", "props": { "style": "code", "title": "login.py", "text": "from argon2 import PasswordHasher\nfrom argon2.exceptions import VerifyMismatchError\n\nhasher = PasswordHasher()\nDUMMY = hasher.hash(\"nobody\")\n\ndef login(users, sessions, email, password):\n    user = users.find(email)\n    try:\n        hasher.verify(user.password_hash if user else DUMMY, password)\n    except VerifyMismatchError:\n        return None  # 不说是哪一样错了\n    if user is None:\n        return None\n    return sessions.create(user.id, days=30)" } }
+  ]
+}

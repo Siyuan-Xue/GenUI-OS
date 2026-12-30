@@ -1,0 +1,10 @@
+{
+  "version": 1, "id": "colours", "name": "配色", "locale": "zh-Hans", "title": "朝北的客厅，暖一点",
+  "understanding": [ { "id": "room", "value": "朝北，光偏冷", "words": "朝北" }, { "id": "keep", "value": "留着灰沙发", "words": "灰沙发" } ],
+  "components": [
+    { "id": "palette", "type": "colors", "region": "main", "props": { "items": [ { "name": "墙", "hex": "#EFE6DA", "share": 45 }, { "name": "地毯", "hex": "#D8C3A5", "share": 15 }, { "name": "沙发", "hex": "#8C9196", "share": 20 }, { "name": "木头", "hex": "#B98B5E", "share": 12 }, { "name": "抱枕和画", "hex": "#B5533C", "share": 8 } ] } },
+    { "id": "why", "type": "text", "region": "main", "props": { "text": "北面的光发蓝，纯白的墙会显得灰。墙选带一点黄的米白，灰沙发就不冷了；砖红只出现两三处，比如抱枕和一幅画。" } },
+    { "id": "light", "type": "slider", "region": "side", "props": { "label": "灯的色温", "value": 3000, "min": 2700, "max": 5000, "step": 100, "unit": "K" } },
+    { "id": "lightText", "type": "text", "region": "side", "props": { "text": "{=if(light < 3300, '像傍晚的灯，这间最合适', if(light < 4200, '中间的白，墙会淡一些', '发蓝，这间会更冷'))}" } }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+ "margin": 1.02,
+ "grid": 257,
+ "pictures": [
+  {
+   "layer": "things",
+   "face": "front",
+   "crop": [
+    0,
+    0.3,
+    1,
+    1
+   ]
+  },
+  {
+   "layer": "table",
+   "face": "front",
+   "crop": [
+    0,
+    0.5,
+    1,
+    1
+   ]
+  },
+  {
+   "layer": "table",
+   "face": "down",
+   "crop": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "layer": "table",
+   "face": "left",
+   "crop": [
+    0.5,
+    0.5,
+    1,
+    1
+   ]
+  },
+  {
+   "layer": "table",
+   "face": "right",
+   "crop": [
+    0,
+    0.5,
+    0.5,
+    1
+   ]
+  },
+  {
+   "layer": "room",
+   "face": "front",
+   "crop": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "layer": "room",
+   "face": "back",
+   "crop": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "layer": "room",
+   "face": "left",
+   "crop": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "layer": "room",
+   "face": "right",
+   "crop": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "layer": "room",
+   "face": "up",
+   "crop": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "layer": "room",
+   "face": "down",
+   "crop": [
+    0,
+    0,
+    1,
+    1
+   ]
+  }
+ ]
+}

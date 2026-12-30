@@ -1,0 +1,15 @@
+{
+  "version": 1, "id": "reply", "name": "回老板", "locale": "zh-Hans", "title": "回陈总：周五去纽约",
+  "understanding": [
+    { "id": "who", "label": "发给", "value": "陈总", "words": "陈总" },
+    { "id": "tone", "label": "语气", "value": "干脆一点", "uncertain": true }
+  ],
+  "components": [
+    { "id": "came", "type": "messages", "region": "main", "props": { "items": [
+      { "from": "陈总", "time": "9:12", "text": "这周五去一趟纽约，客户想当面聊新方案。行程你自己定，周四下班前把方案发我看一眼。" },
+      { "from": "我", "isMe": true, "text": "收到。周五一早飞纽约，周四下班前把方案发您。" } ] } },
+    { "id": "to", "type": "people", "region": "main", "props": { "items": [ { "id": "chen", "name": "陈总", "detail": "用你们一直聊的那个对话" } ] } },
+    { "id": "fly", "type": "button", "region": "main", "props": { "label": "先看机票", "style": "secondary", "action": { "type": "ask", "say": "帮我订周五早上去纽约的机票" } } },
+    { "id": "send", "type": "button", "props": { "label": "发给陈总", "style": "primary", "action": { "type": "confirm", "purpose": "send", "target": "to" } } }
+  ]
+}

@@ -1,0 +1,8 @@
+{"version":1,"id":"stretch","name":"Stretch","locale":"en","title":"Wind down",
+"understanding":[{"id":"length","value":"10 minutes","words":"10 minute"},{"id":"when","value":"Before bed","words":"before bed"}],
+"components":[
+{"id":"go","type":"timer","region":"main","props":{"phases":[
+{"title":"Child's pose","seconds":120},{"title":"Cat and cow","seconds":120},{"title":"Seated twist, left","seconds":60},{"title":"Seated twist, right","seconds":60},
+{"title":"Left hamstring","seconds":60},{"title":"Right hamstring","seconds":60},{"title":"Legs up the wall","seconds":120}]}},
+{"id":"how","type":"text","region":"side","props":{"text":"Move slowly and breathe out into each stretch. You should feel a pull, never pain."}},
+{"id":"care","type":"notice","region":"side","props":{"text":"Stop if anything hurts, and see a doctor if it lasts","tone":"warning"}}]}

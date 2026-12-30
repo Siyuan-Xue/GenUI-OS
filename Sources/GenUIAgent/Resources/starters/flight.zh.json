@@ -1,0 +1,11 @@
+{"kind":"new","version":1,"id":"flight","name":"去上海","locale":"zh-Hans","title":"{understanding.date}去上海",
+"understanding":[
+{"id":"date","value":"明天","words":"明天"},
+{"id":"to","value":"上海","words":"上海"},
+{"id":"from","value":"从北京出发"}],
+"components":[
+{"id":"flights","type":"list","region":"main","props":{"selection":"single","selected":["YC1207"],"lowestBadge":"最便宜","items":[
+{"id":"YC1207","title":"08:05 – 10:20","detail":"云程航空 YC1207 · 直飞","note":"到了正好赶上午饭。","label":"08:05","provider":"云程航空","reference":"YC1207","price":{"amount":680,"currency":"CNY"}},
+{"id":"YF3345","title":"13:30 – 15:45","detail":"远帆航空 YF3345 · 直飞","label":"13:30","provider":"远帆航空","reference":"YF3345","price":{"amount":640,"currency":"CNY"}},
+{"id":"YC1239","title":"19:15 – 21:30","detail":"云程航空 YC1239 · 直飞","label":"19:15","provider":"云程航空","reference":"YC1239","price":{"amount":720,"currency":"CNY"}}]}},
+{"id":"book","type":"button","props":{"label":"订 {flights.label} 这一班","style":"primary","action":{"type":"confirm","purpose":"payment","target":"flights"}}}]}

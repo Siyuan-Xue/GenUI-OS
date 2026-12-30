@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "id": "trip",
+  "name": "分账",
+  "locale": "zh-Hans",
+  "title": "旅行分账",
+  "understanding": [
+    { "id": "trip", "value": "杭州三日" },
+    { "id": "people", "value": "4 个人" },
+    { "id": "rule", "value": "平摊" },
+    { "id": "total", "value": "一共 ¥3,280" }
+  ],
+  "components": [
+    { "id": "friends", "type": "people", "region": "main", "props": { "items": [
+      { "id": "me", "name": "我", "detail": "付了 ¥1,460", "value": "收回 ¥640", "isMe": true },
+      { "id": "zhou", "name": "小周", "detail": "付了 ¥980", "value": "收回 ¥160" },
+      { "id": "ning", "name": "阿宁", "detail": "付了 ¥560", "value": "补 ¥260" },
+      { "id": "liu", "name": "大刘", "detail": "付了 ¥280", "value": "补 ¥540" }
+    ] } },
+    { "id": "send", "type": "button", "props": {
+      "label": "发给大家", "style": "primary",
+      "action": { "type": "confirm", "purpose": "send", "target": "friends" } } }
+  ],
+  "next": [{ "label": "提醒转钱", "ask": "提醒阿宁和大刘，杭州的钱还没转" }]
+}

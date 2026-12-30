@@ -1,0 +1,11 @@
+{"kind":"new","version":1,"id":"flight","name":"New York flight","locale":"en","title":"To New York {understanding.date}",
+"understanding":[
+{"id":"date","value":"tomorrow","words":"tomorrow"},
+{"id":"to","value":"New York","words":"New York"},
+{"id":"from","value":"From San Francisco"}],
+"components":[
+{"id":"flights","type":"list","region":"main","props":{"selection":"single","selected":["HA218"],"lowestBadge":"Lowest price","items":[
+{"id":"HA218","title":"8:05 AM – 4:41 PM","detail":"Halcyon Air 218 · nonstop","note":"Lands in time for dinner in the city.","label":"8:05 AM","provider":"Halcyon Air","reference":"HA 218","price":{"amount":268,"currency":"USD"}},
+{"id":"NW52","title":"11:30 AM – 8:12 PM","detail":"Northwind 52 · nonstop","label":"11:30 AM","provider":"Northwind","reference":"NW 52","price":{"amount":241,"currency":"USD"}},
+{"id":"HA240","title":"10:45 PM – 7:20 AM","detail":"Halcyon Air 240 · overnight","label":"10:45 PM","provider":"Halcyon Air","reference":"HA 240","price":{"amount":252,"currency":"USD"}}]}},
+{"id":"book","type":"button","props":{"label":"Book the {flights.label} flight","style":"primary","action":{"type":"confirm","purpose":"payment","target":"flights"}}}]}

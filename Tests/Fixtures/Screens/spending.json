@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "id": "trip",
+  "name": "分账",
+  "locale": "zh-Hans",
+  "title": "旅行分账",
+  "understanding": [
+    { "id": "trip", "value": "杭州三日" },
+    { "id": "people", "value": "4 个人" },
+    { "id": "rule", "value": "平摊" }
+  ],
+  "components": [
+    { "id": "friends", "type": "people", "region": "main", "props": { "items": [
+      { "id": "me", "name": "我", "detail": "付了 ¥1,460", "value": "收回 ¥640", "isMe": true },
+      { "id": "zhou", "name": "小周", "detail": "付了 ¥980", "value": "收回 ¥160" },
+      { "id": "ning", "name": "阿宁", "detail": "付了 ¥560", "value": "补 ¥260" },
+      { "id": "liu", "name": "大刘", "detail": "付了 ¥280", "value": "补 ¥540" }
+    ] } },
+    { "id": "spending", "type": "chart", "region": "side", "props": { "list": "expenses", "groupBy": "kind", "totalLabel": "一共" } },
+    { "id": "expenses", "type": "list", "region": "side", "props": { "selection": "none", "items": [
+      { "id": "inn", "title": "湖边民宿", "detail": "两晚 · 我付的", "price": { "amount": 1200, "currency": "CNY" }, "facets": { "kind": "住" } },
+      { "id": "dinner", "title": "第一晚聚餐", "detail": "小周付的", "price": { "amount": 520, "currency": "CNY" }, "facets": { "kind": "吃" } },
+      { "id": "car", "title": "包车一天", "detail": "小周付的", "price": { "amount": 460, "currency": "CNY" }, "facets": { "kind": "行" } },
+      { "id": "breakfast", "title": "早餐和小吃", "detail": "阿宁付的", "price": { "amount": 320, "currency": "CNY" }, "facets": { "kind": "吃" } },
+      { "id": "boat", "title": "游船", "detail": "我付的", "price": { "amount": 260, "currency": "CNY" }, "facets": { "kind": "玩" } },
+      { "id": "tea", "title": "喝茶", "detail": "阿宁付的", "price": { "amount": 240, "currency": "CNY" }, "facets": { "kind": "吃" } },
+      { "id": "taxi", "title": "打车", "detail": "大刘付的", "price": { "amount": 180, "currency": "CNY" }, "facets": { "kind": "行" } },
+      { "id": "temple", "title": "门票", "detail": "大刘付的", "price": { "amount": 100, "currency": "CNY" }, "facets": { "kind": "玩" } }
+    ] } },
+    { "id": "send", "type": "button", "props": {
+      "label": "发给大家", "style": "primary",
+      "action": { "type": "confirm", "purpose": "send", "target": "friends" } } }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "version": 1, "id": "interest", "name": "复利", "locale": "zh-Hans", "title": "复利是怎么滚起来的",
+  "understanding": [ { "id": "start", "value": "放进去 1 万", "words": "1 万" }, { "id": "rate", "value": "每年 6%", "uncertain": true } ],
+  "values": [ { "id": "sum", "formula": "10000 * 1.06 ^ years" } ],
+  "components": [
+    { "id": "idea", "type": "text", "region": "main", "props": { "style": "lead", "text": "利息也会生利息。前几年几乎看不出差别，**越往后越快**。" } },
+    { "id": "growth", "type": "plot", "region": "main", "props": { "mark": "area", "unit": "¥", "xLabel": "第几年", "from": 0, "until": 40,
+      "series": [ { "name": "复利", "formula": "10000 * 1.06 ^ x" }, { "name": "只算本金的利息", "formula": "10000 + 600 * x" } ] } },
+    { "id": "years", "type": "slider", "region": "side", "props": { "label": "放多久", "value": 30, "min": 1, "max": 40, "step": 1, "unit": "年" } },
+    { "id": "result", "type": "facts", "region": "side", "props": { "items": [ { "label": "{=years} 年以后", "value": "¥{=sum|0}", "symbol": "leaf" } ] } },
+    { "id": "parts", "type": "plot", "region": "side", "props": { "mark": "ring", "unit": "¥", "series": [ { "points": [
+      { "x": "放进去的", "y": 10000 }, { "x": "它的利息", "y": "600 * years" }, { "x": "利息的利息", "y": "round(sum - 10000 - 600 * years)" } ] } ] } }
+  ]
+}

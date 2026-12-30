@@ -1,0 +1,9 @@
+{"kind":"new","version":1,"id":"interest","name":"复利","locale":"zh-Hans","title":"利息也会生利息",
+"understanding":[],
+"values":[{"id":"sum","formula":"10000 * 1.06 ^ years"}],
+"components":[
+{"id":"idea","type":"text","region":"main","props":{"style":"lead","text":"每年的利息留在里面，第二年也跟着生利息。头十年几乎看不出差别，**越往后越快**。"}},
+{"id":"growth","type":"plot","region":"main","props":{"mark":"area","unit":"¥","xLabel":"第几年","from":0,"until":40,"series":[
+{"name":"复利","formula":"10000 * 1.06 ^ x"},{"name":"利息每年取走","formula":"10000 + 600 * x"}]}},
+{"id":"years","type":"slider","region":"side","props":{"label":"放多久","value":30,"min":1,"max":40,"step":1,"unit":"年"}},
+{"id":"result","type":"facts","region":"side","props":{"items":[{"label":"1 万元，每年 6%，变成","value":"¥{=sum|0}","detail":"其中 ¥{=sum - 10000 - 600 * years|0} 是利息生的利息"}]}}]}

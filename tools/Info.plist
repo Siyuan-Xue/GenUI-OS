@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key><string>GenUI</string>
+	<key>CFBundleDisplayName</key><string>GenUI</string>
+	<key>CFBundleIdentifier</key><string>com.genui.mac</string>
+	<key>CFBundleExecutable</key><string>GenUI</string>
+	<key>CFBundleIconFile</key><string>AppIcon</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleShortVersionString</key><string>1.0</string>
+	<key>CFBundleVersion</key><string>1</string>
+	<key>CFBundleDevelopmentRegion</key><string>en</string>
+	<key>CFBundleLocalizations</key><array><string>en</string><string>zh-Hans</string></array>
+	<key>LSMinimumSystemVersion</key><string>26.0</string>
+	<key>NSHighResolutionCapable</key><true/>
+	<key>NSMicrophoneUsageDescription</key><string>Turns what you say into words after you press the microphone button. This happens on your Mac. The sound is never saved or sent.</string>
+	<key>NSLocationUsageDescription</key><string>Answers “Where am I?” and finds places nearby. Your exact location goes only to Apple Maps and is not saved. The AI model is told only which city you are in.</string>
+	<key>NSPrincipalClass</key><string>NSApplication</string>
+</dict>
+</plist>

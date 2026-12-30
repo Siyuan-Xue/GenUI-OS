@@ -1,0 +1,14 @@
+{"version":1,"id":"pottery","name":"陶艺课","locale":"zh-Hans","title":"周末做陶",
+"understanding":[
+{"id":"people","value":"2 个人","words":"两个人"},
+{"id":"when","value":"sat","filter":{"list":"classes","facet":"day"},"options":[{"value":"any","label":"周末都行"},{"value":"sat","label":"周六"},{"value":"sun","label":"周日"}]},
+{"id":"level","value":"没学过"}],
+"components":[
+{"id":"classes","type":"list","region":"main","props":{"selection":"single","items":[
+{"id":"a","title":"14:00 手捏杯子","detail":"泥月工坊 · 2 小时","label":"手捏杯子","note":"第一次做，这个最容易成","provider":"泥月工坊","price":{"amount":336,"currency":"CNY"},"facets":{"day":"sat"}},
+{"id":"b","title":"16:30 拉坯体验","detail":"青禾陶舍 · 1.5 小时","label":"拉坯体验","provider":"青禾陶舍","price":{"amount":396,"currency":"CNY"},"facets":{"day":"sat"}},
+{"id":"c","title":"10:00 釉下彩盘","detail":"泥月工坊 · 2 小时","label":"釉下彩盘","provider":"泥月工坊","price":{"amount":298,"currency":"CNY"},"facets":{"day":"sun"}}],
+"selected":["a"],"lowestBadge":"最便宜","empty":"这天没有课"}},
+{"id":"tip","type":"notice","region":"main","props":{"text":"成品烧好要等两周"}},
+{"id":"pay","type":"button","props":{"label":"订{classes.label}","style":"primary","action":{"type":"confirm","purpose":"payment","target":"classes"}}}],
+"next":[{"label":"附近晚饭","ask":"周六做完陶，附近两个人吃晚饭"}]}

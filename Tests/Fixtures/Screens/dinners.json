@@ -1,0 +1,110 @@
+{
+ "version": 1,
+ "id": "dinner-week",
+ "name": "晚饭",
+ "locale": "zh-Hans",
+ "title": "这周少油晚饭",
+ "understanding": [
+  {
+   "id": "range",
+   "value": "今天到周日",
+   "uncertain": true
+  },
+  {
+   "id": "meal",
+   "value": "晚饭"
+  },
+  {
+   "id": "taste",
+   "value": "少油"
+  },
+  {
+   "id": "people",
+   "value": "1–2 人",
+   "uncertain": true
+  }
+ ],
+ "components": [
+  {
+   "id": "plan",
+   "type": "card",
+   "region": "main",
+   "props": {
+    "title": "四顿晚饭"
+   }
+  },
+  {
+   "id": "dinners",
+   "type": "list",
+   "parent": "plan",
+   "props": {
+    "selection": "none",
+    "items": [
+     {
+      "id": "thu",
+      "title": "周四 · 青菜鸡蛋汤面",
+      "detail": "15 分钟 · 出锅滴几滴香油",
+      "note": "今晚已晚，吃小份就好"
+     },
+     {
+      "id": "fri",
+      "title": "周五 · 清蒸鲈鱼配西兰花",
+      "detail": "25 分钟 · 鱼蒸好淋少许豉油"
+     },
+     {
+      "id": "sat",
+      "title": "周六 · 番茄豆腐菌菇锅",
+      "detail": "30 分钟 · 不用炒底，直接煮"
+     },
+     {
+      "id": "sun",
+      "title": "周日 · 白切鸡腿拌黄瓜",
+      "detail": "35 分钟 · 去皮更清爽，配杂粮饭"
+     }
+    ]
+   }
+  },
+  {
+   "id": "buy",
+   "type": "card",
+   "region": "side",
+   "props": {
+    "title": "买菜清单"
+   }
+  },
+  {
+   "id": "shop",
+   "type": "list",
+   "parent": "buy",
+   "props": {
+    "selection": "multiple",
+    "items": [
+     {
+      "id": "protein",
+      "title": "鲈鱼、鸡腿、鸡蛋"
+     },
+     {
+      "id": "veg",
+      "title": "青菜、西兰花、黄瓜"
+     },
+     {
+      "id": "soup",
+      "title": "番茄、豆腐、菌菇"
+     },
+     {
+      "id": "staple",
+      "title": "面条、杂粮米"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tip",
+   "type": "notice",
+   "region": "more",
+   "props": {
+    "text": "鲈鱼当天买当天蒸，最新鲜"
+   }
+  }
+ ]
+}

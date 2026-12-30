@@ -1,0 +1,23 @@
+{
+  "version": 1, "id": "leaf", "name": "光合作用", "locale": "zh-Hans", "title": "叶子怎么吃光",
+  "understanding": [],
+  "components": [
+    { "id": "sketch", "type": "drawing", "region": "main", "props": { "width": 600, "height": 300, "alt": "阳光照着一片叶子，二氧化碳和水进去，氧气和糖出来", "shapes": [
+      { "circle": [ 92, 62, 26 ], "fill": "#E9C46A", "stroke": "none" },
+      { "path": "M92 14v12M92 98v12M44 62h12M128 62h12M58 28l9 9M117 87l9 9M58 96l9-9M117 37l9-9", "stroke": "#E9C46A", "width": 4 },
+      { "line": [ 140, 92, 212, 128 ], "stroke": "#D9A93F", "width": 3, "dash": true, "arrow": true },
+      { "path": "M190 190C220 90 340 60 440 110C420 215 300 260 190 190Z", "fill": "#A9C6A0", "stroke": "#5F8A5B", "width": 3 },
+      { "path": "M190 190C270 175 350 145 440 110M262 172l-8-46M322 153l-4-52M290 163l30 40M350 143l28 36", "stroke": "#5F8A5B", "width": 2 },
+      { "path": "M190 190C176 208 168 230 166 262", "stroke": "#5F8A5B", "width": 5 },
+      { "line": [ 60, 212, 176, 196 ], "width": 2.5, "arrow": true }, { "text": "二氧化碳", "at": [ 62, 232 ], "size": 17 },
+      { "line": [ 226, 284, 180, 236 ], "width": 2.5, "arrow": true }, { "text": "水", "at": [ 244, 284 ], "size": 17 },
+      { "line": [ 432, 92, 508, 52 ], "width": 2.5, "arrow": true }, { "text": "氧气", "at": [ 536, 42 ], "size": 17 },
+      { "line": [ 414, 172, 498, 210 ], "width": 2.5, "arrow": true }, { "text": "糖", "at": [ 516, 220 ], "size": 17 } ] } },
+    { "id": "how", "type": "text", "region": "main", "props": { "text": "叶绿素接住阳光，用这份力气把水拆开：氧放出来，剩下的和二氧化碳拼成糖。糖就是树的粮食。" } },
+    { "id": "ask", "type": "choice", "region": "side", "props": { "label": "放出来的氧，是从哪里来的？", "options": [ { "value": "co2", "label": "二氧化碳" }, { "value": "water", "label": "水" }, { "value": "leaf", "label": "叶绿素" } ] } },
+    { "id": "yes", "type": "notice", "region": "side", "when": "ask == 'water'", "props": { "text": "对。1941 年有人用做了记号的氧试出来的。" } },
+    { "id": "no", "type": "notice", "region": "side", "when": "ask == 'co2' || ask == 'leaf'", "props": { "text": "不是它。想想被阳光拆开的是谁。" } },
+    { "id": "night", "type": "fold", "region": "side", "props": { "title": "晚上没有光呢？" } },
+    { "id": "nightText", "type": "text", "parent": "night", "props": { "text": "晚上只呼吸：用掉一点糖和氧气，放出二氧化碳。白天做的远比晚上用的多。" } }
+  ]
+}

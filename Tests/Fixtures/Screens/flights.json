@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "flights",
+  "name": "订票",
+  "locale": "zh-Hans",
+  "title": "{understanding.date}去上海",
+  "understanding": [
+    { "id": "date", "value": "tomorrow", "options": [
+      { "value": "today", "label": "今天" },
+      { "value": "tomorrow", "label": "明天" },
+      { "value": "after", "label": "后天" }
+    ] },
+    { "id": "route", "value": "北京 → 上海" },
+    { "id": "mode", "value": "flight", "filter": { "list": "flights", "facet": "mode" }, "options": [
+      { "value": "flight", "label": "飞机" },
+      { "value": "train", "label": "高铁" }
+    ] },
+    { "id": "window", "value": "15-16", "changed": true, "filter": { "list": "flights", "facet": "window" }, "options": [
+      { "value": "any", "label": "全天" },
+      { "value": "morning", "label": "上午" },
+      { "value": "15-16", "label": "15–16 点" }
+    ] }
+  ],
+  "components": [
+    { "id": "flights", "type": "list", "region": "main", "props": {
+      "selection": "single", "selected": ["YC1221"], "lowestBadge": "最便宜", "empty": "这个时段没有班次",
+      "items": [
+        { "id": "G7", "title": "08:00 — 12:28", "detail": "京沪高铁 G7 次", "label": "08:00", "provider": "京沪高铁", "reference": "G7",
+          "price": { "amount": 626, "currency": "CNY" }, "facets": { "mode": "train", "window": "morning" } },
+        { "id": "G11", "title": "10:00 — 14:36", "detail": "京沪高铁 G11 次", "label": "10:00", "provider": "京沪高铁", "reference": "G11",
+          "price": { "amount": 626, "currency": "CNY" }, "facets": { "mode": "train", "window": "morning" } },
+        { "id": "G17", "title": "14:00 — 18:28", "detail": "京沪高铁 G17 次", "label": "14:00", "provider": "京沪高铁", "reference": "G17",
+          "price": { "amount": 598, "currency": "CNY" }, "facets": { "mode": "train", "window": "afternoon" } },
+        { "id": "YC1207", "title": "07:30 — 09:45", "detail": "云程航空 YC1207", "label": "07:30", "provider": "云程航空", "reference": "YC1207",
+          "price": { "amount": 680, "currency": "CNY" }, "facets": { "mode": "flight", "window": "morning" } },
+        { "id": "YF3321", "title": "09:10 — 11:20", "detail": "远帆航空 YF3321", "label": "09:10", "provider": "远帆航空", "reference": "YF3321",
+          "price": { "amount": 720, "currency": "CNY" }, "facets": { "mode": "flight", "window": "morning" } },
+        { "id": "YF3345", "title": "15:05 — 17:20", "detail": "远帆航空 YF3345", "label": "15:05", "provider": "远帆航空", "reference": "YF3345",
+          "price": { "amount": 760, "currency": "CNY" }, "facets": { "mode": "flight", "window": "15-16" } },
+        { "id": "YC1221", "title": "15:30 — 17:40", "detail": "云程航空 YC1221", "label": "15:30", "provider": "云程航空", "reference": "YC1221",
+          "price": { "amount": 640, "currency": "CNY" }, "facets": { "mode": "flight", "window": "15-16" } },
+        { "id": "YC1225", "title": "15:55 — 18:10", "detail": "云程航空 YC1225", "label": "15:55", "provider": "云程航空", "reference": "YC1225",
+          "price": { "amount": 700, "currency": "CNY" }, "facets": { "mode": "flight", "window": "15-16" } }
+      ] } },
+    { "id": "book", "type": "button", "props": {
+      "label": "订 {flights.label} 这一班", "style": "primary",
+      "action": { "type": "confirm", "purpose": "payment", "target": "flights" } } }
+  ],
+  "next": [
+    { "label": "订酒店", "ask": "上海人民广场附近住一晚，500 以内" },
+    { "label": "去机场", "ask": "15:30 的航班，几点出门去机场" }
+  ]
+}

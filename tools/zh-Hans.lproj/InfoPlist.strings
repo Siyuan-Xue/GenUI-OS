@@ -1,0 +1,2 @@
+NSMicrophoneUsageDescription = "按下麦克风按钮以后，把你说的话变成文字。只在这台 Mac 上识别，声音不保存，也不发出去。";
+NSLocationUsageDescription = "用来回答“我在哪”，找附近的地方。确切的位置只用来问 Apple 地图，不保存；告诉 AI 模型的只有你在哪座城市。";

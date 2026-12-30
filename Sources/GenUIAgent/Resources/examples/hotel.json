@@ -1,0 +1,13 @@
+{"version":1,"id":"hotel","name":"订酒店","locale":"zh-Hans","title":"和妈妈住酒店",
+"understanding":[
+{"id":"place","label":"城市","value":"杭州"},
+{"id":"nights","label":"哪几晚","value":"这周六住一晚"},
+{"id":"guests","value":"2 个人","words":"我和我妈"}],
+"components":[
+{"id":"rooms","type":"list","region":"main","props":{"selection":"single","items":[
+{"id":"a","title":"湖山小筑","detail":"双床房 · 走到湖边 6 分钟","note":"有电梯，妈妈不用爬楼","provider":"湖山小筑","rating":4.8,"price":{"amount":468,"currency":"CNY"}},
+{"id":"b","title":"青石巷旅舍","detail":"双床房 · 含早餐","provider":"青石巷旅舍","rating":4.7,"price":{"amount":386,"currency":"CNY"}},
+{"id":"c","title":"云栖院子","detail":"两间房 · 很安静","provider":"云栖院子","rating":4.9,"price":{"amount":720,"currency":"CNY"}}],
+"selected":["a"],"lowestBadge":"最便宜"}},
+{"id":"pay","type":"button","props":{"label":"订{rooms.title}","style":"primary","action":{"type":"confirm","purpose":"payment","target":"rooms"}}}],
+"next":[{"label":"怎么去","ask":"这周六和我妈从家去杭州，怎么走"}]}

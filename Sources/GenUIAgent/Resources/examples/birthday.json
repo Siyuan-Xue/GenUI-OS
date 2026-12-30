@@ -1,0 +1,8 @@
+{"version":1,"id":"birthday","name":"回小周","locale":"zh-Hans","title":"周六去小周生日",
+"understanding":[{"id":"who","value":"小周","words":"小周"},{"id":"when","value":"周六","words":"周六"}],
+"components":[
+{"id":"reply","type":"messages","region":"main","props":{"items":[{"from":"我","isMe":true,"text":"提前祝你生日快乐！周六我一定到。蛋糕要不要我来带？几点、在哪儿，你发我就行。"}]}},
+{"id":"to","type":"people","region":"main","props":{"items":[{"id":"zhou","name":"小周"}]}},
+{"id":"gift","type":"button","region":"main","props":{"label":"挑个礼物","style":"secondary","action":{"type":"ask","say":"帮我给小周挑个生日礼物，周六要用"}}},
+{"id":"send","type":"button","props":{"label":"发给小周","style":"primary","action":{"type":"confirm","purpose":"send","target":"to"}}}],
+"goal":{"name":"小周生日","about":"周六去小周的生日","steps":[{"title":"回小周","state":"current"},{"title":"挑礼物","state":"todo"}]}}

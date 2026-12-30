@@ -1,0 +1,174 @@
+{
+ "version": 1,
+ "id": "cold-meds",
+ "name": "感冒药",
+ "locale": "zh-Hans",
+ "title": "感冒嗓子疼备药",
+ "understanding": [
+  {
+   "id": "what",
+   "value": "感冒"
+  },
+  {
+   "id": "symptom",
+   "value": "嗓子疼"
+  },
+  {
+   "id": "who",
+   "value": "成人自用",
+   "uncertain": true
+  }
+ ],
+ "components": [
+  {
+   "id": "meds",
+   "type": "card",
+   "region": "main",
+   "props": {
+    "title": "家里备这几样"
+   }
+  },
+  {
+   "id": "kind",
+   "type": "choice",
+   "parent": "meds",
+   "props": {
+    "options": [
+     {
+      "value": "any",
+      "label": "全部"
+     },
+     {
+      "value": "throat",
+      "label": "嗓子疼"
+     },
+     {
+      "value": "fever",
+      "label": "发烧"
+     },
+     {
+      "value": "nose",
+      "label": "鼻塞"
+     }
+    ],
+    "selected": "any",
+    "filter": {
+     "list": "items",
+     "facet": "kind"
+    }
+   }
+  },
+  {
+   "id": "items",
+   "type": "list",
+   "parent": "meds",
+   "props": {
+    "selection": "multiple",
+    "items": [
+     {
+      "id": "lozenge",
+      "title": "西地碘含片",
+      "detail": "含服缓解咽痛，碘过敏不用",
+      "label": "含片",
+      "note": "嗓子疼先备这个",
+      "price": {
+       "amount": 18,
+       "currency": "CNY"
+      },
+      "facets": {
+       "kind": "throat"
+      }
+     },
+     {
+      "id": "ibu",
+      "title": "布洛芬",
+      "detail": "止痛退烧，胃溃疡、孕期慎用",
+      "label": "布洛芬",
+      "price": {
+       "amount": 22,
+       "currency": "CNY"
+      },
+      "facets": {
+       "kind": "fever"
+      }
+     },
+     {
+      "id": "saline",
+      "title": "生理盐水鼻喷",
+      "detail": "冲洗鼻腔，缓解鼻塞",
+      "label": "鼻喷",
+      "price": {
+       "amount": 29,
+       "currency": "CNY"
+      },
+      "facets": {
+       "kind": "nose"
+      }
+     },
+     {
+      "id": "thermo",
+      "title": "电子体温计",
+      "detail": "发烧时早晚各量一次",
+      "label": "体温计",
+      "price": {
+       "amount": 35,
+       "currency": "CNY"
+      },
+      "facets": {
+       "kind": "fever"
+      }
+     },
+     {
+      "id": "anti",
+      "title": "阿莫西林等抗生素",
+      "detail": "对普通感冒无效，需凭处方",
+      "label": "抗生素",
+      "avoid": true,
+      "facets": {
+       "kind": "throat"
+      }
+     }
+    ],
+    "selected": [
+     "lozenge",
+     "ibu"
+    ],
+    "empty": "没有对应的药"
+   }
+  },
+  {
+   "id": "sum",
+   "type": "card",
+   "region": "side",
+   "props": {
+    "title": "备药清单"
+   }
+  },
+  {
+   "id": "total",
+   "type": "priceSummary",
+   "parent": "sum",
+   "props": {
+    "list": "items",
+    "totalLabel": "大约花费"
+   }
+  },
+  {
+   "id": "doctor",
+   "type": "notice",
+   "region": "side",
+   "props": {
+    "text": "呼吸或吞咽困难立即就医；高烧超过 3 天、嗓子疼一周不好，去看医生",
+    "tone": "warning"
+   }
+  },
+  {
+   "id": "mix",
+   "type": "notice",
+   "region": "more",
+   "props": {
+    "text": "复方感冒药常含退烧成分，别和布洛芬、对乙酰氨基酚叠着吃；孕期、慢性病或给孩子用，先问医生或药师"
+   }
+  }
+ ]
+}

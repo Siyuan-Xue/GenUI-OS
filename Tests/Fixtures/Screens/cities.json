@@ -1,0 +1,17 @@
+{
+  "version": 1, "id": "cities", "name": "去哪玩", "locale": "zh-Hans", "title": "京都还是大阪",
+  "understanding": [ { "id": "when", "value": "四月初", "words": "四月" }, { "id": "days", "value": "3 天", "uncertain": true } ],
+  "components": [
+    { "id": "short", "type": "text", "region": "main", "props": { "style": "lead", "text": "头一次去、想看樱花和寺，住**京都**；爱吃爱逛，住大阪。坐新快速半小时就到，两边都去也不折腾。" } },
+    { "id": "side", "type": "table", "region": "main", "props": { "columns": [ "", "京都", "大阪" ], "strong": 1, "rows": [
+      [ "樱花", "哲学之道、圆山公园", "大阪城、造币局" ],
+      [ "吃", "汤豆腐、怀石", "章鱼烧、串炸" ],
+      [ "晚上", "九点以后很静", "热闹到半夜" ] ] } },
+    { "id": "where", "type": "map", "region": "side", "props": { "style": "route", "points": [
+      { "id": "kyoto", "name": "京都", "latitude": 35.0116, "longitude": 135.7681 }, { "id": "osaka", "name": "大阪", "latitude": 34.6937, "longitude": 135.5023 } ] } },
+    { "id": "cold", "type": "fold", "region": "side", "props": { "title": "四月冷不冷？" } },
+    { "id": "warm", "type": "plot", "parent": "cold", "props": { "mark": "bar", "unit": "°", "yLabel": "京都，平常年份的最低到最高", "series": [ { "points": [
+      { "x": "2 月", "y": 2, "to": 10 }, { "x": "3 月", "y": 4, "to": 14 }, { "x": "4 月", "y": 9, "to": 20 }, { "x": "5 月", "y": 15, "to": 25 }, { "x": "6 月", "y": 19, "to": 28 } ] } ] } },
+    { "id": "go", "type": "button", "region": "side", "props": { "label": "排京都三天", "style": "secondary", "action": { "type": "ask", "say": "帮我排四月初在京都的三天" } } }
+  ]
+}

@@ -1,0 +1,7 @@
+{"version":1,"id":"lightning","name":"Lightning","locale":"en","title":"Count to the thunder",
+"understanding":[],
+"components":[
+{"id":"gap","type":"slider","region":"main","props":{"label":"From flash to thunder","value":6,"min":1,"max":40,"step":1,"unit":"s"}},
+{"id":"far","type":"facts","region":"main","props":{"items":[{"label":"It was about","value":"{=gap * 0.343|1} km away","detail":"{=gap * 0.213|1} miles"}]}},
+{"id":"near","type":"notice","region":"main","when":"gap <= 30","props":{"text":"Close enough to strike here. Stay inside until 30 minutes after the last thunder.","tone":"warning"}},
+{"id":"why","type":"text","region":"side","props":{"text":"You see the flash at once, but sound needs about **3 seconds for each kilometre**. So count, and divide by three."}}]}

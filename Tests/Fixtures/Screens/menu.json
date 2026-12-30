@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "id": "menu",
+  "name": "点菜",
+  "locale": "zh-Hans",
+  "title": "山野小馆",
+  "understanding": [
+    { "id": "table", "value": "6 号桌" },
+    { "id": "guests", "value": "2 个人" }
+  ],
+  "components": [
+    { "id": "dishes", "type": "list", "region": "main", "props": {
+      "selection": "multiple", "selected": ["bass", "beef"],
+      "items": [
+        { "id": "bass", "title": "清蒸鲈鱼", "detail": "要等 20 分钟", "note": "猜你喜欢", "provider": "山野小馆", "price": { "amount": 68, "currency": "CNY" } },
+        { "id": "beef", "title": "小炒黄牛肉", "note": "没上次的水煮牛肉辣，放心试", "provider": "山野小馆", "price": { "amount": 58, "currency": "CNY" } },
+        { "id": "mushroom", "title": "菌菇豆腐汤", "detail": "两人份", "provider": "山野小馆", "price": { "amount": 36, "currency": "CNY" } }
+      ] } },
+    { "id": "mild", "type": "toggle", "region": "main", "props": { "label": "少放辣", "on": false } },
+    { "id": "place", "type": "button", "props": {
+      "label": "下单 · {dishes.count} 道菜 · {dishes.total}", "style": "primary",
+      "action": { "type": "confirm", "purpose": "payment", "target": "dishes" } } }
+  ]
+}

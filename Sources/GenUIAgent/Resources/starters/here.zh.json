@@ -1,0 +1,1 @@
+{"kind":"new","version":1,"id":"here","name":"我在哪","locale":"zh-Hans","title":"{here.place}","understanding":[],"components":[{"id":"map","type":"map","region":"main","props":{"here":true}}]}

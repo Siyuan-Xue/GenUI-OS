@@ -1,0 +1,13 @@
+{
+  "version": 1, "id": "running", "name": "跑步", "locale": "zh-Hans", "title": "第三周，跑四走一",
+  "understanding": [ { "id": "goal", "value": "一口气跑 5 公里", "words": "5 公里" }, { "id": "level", "value": "刚开始跑", "words": "刚开始" } ],
+  "components": [
+    { "id": "go", "type": "timer", "region": "main", "props": { "label": "今天 25 分钟", "rounds": 5, "phases": [ { "title": "慢跑", "seconds": 240 }, { "title": "快走", "seconds": 60 } ] } },
+    { "id": "tip", "type": "text", "region": "main", "props": { "text": "跑的时候要说得出整句话。喘得说不出来，就是快了。" } },
+    { "id": "weeks", "type": "plot", "region": "side", "props": { "mark": "line", "unit": "公里", "line": { "value": 5, "label": "目标" }, "series": [ { "points": [
+      { "x": "2026-12-01", "y": 1.6 }, { "x": "2026-12-05", "y": 2 }, { "x": "2026-12-08", "y": 2.1 }, { "x": "2026-12-12", "y": 2.6 }, { "x": "2026-12-15", "y": 2.4 }, { "x": "2026-12-19", "y": 3.1 }, { "x": "2026-12-22", "y": 3.3 } ] } ] } },
+    { "id": "month", "type": "fold", "region": "side", "props": { "title": "这周跑到哪儿了" } },
+    { "id": "week", "type": "gauge", "parent": "month", "props": { "label": "这周跑了 2 次", "value": 2, "max": 3, "unit": "次", "detail": "周六还有一次" } },
+    { "id": "days", "type": "month", "parent": "month", "props": { "month": "2026-12", "marks": [ { "day": "2026-12-01" }, { "day": "2026-12-05" }, { "day": "2026-12-08" }, { "day": "2026-12-12" }, { "day": "2026-12-15" }, { "day": "2026-12-19" }, { "day": "2026-12-22" } ] } }
+  ]
+}

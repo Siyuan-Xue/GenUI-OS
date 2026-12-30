@@ -1,0 +1,1 @@
+{"kind":"new","version":1,"id":"here","name":"Where I am","locale":"en","title":"{here.place}","understanding":[],"components":[{"id":"map","type":"map","region":"main","props":{"here":true}}]}
