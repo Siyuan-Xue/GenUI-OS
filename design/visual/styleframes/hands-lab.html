@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>hand lab</title>
+<link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../device.css">
+<script type="importmap">{ "imports": { "three": "../vendor/three/build/three.module.js", "three/addons/": "../vendor/three/examples/jsm/" } }</script>
+<style>html,body{margin:0;background:#fff}#st{position:relative;width:1920px;height:1080px;background:linear-gradient(#fff,#eef1f4)}#st>*{position:absolute;inset:0}</style>
+</head><body><div id="st"></div>
+<script type="module">
+// 摆手势用的试验台(不进视频):一台手机 + 一只手,在控制台里调 lab.set({...}) 看效果
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { createPhone, setupStudio, logoShapesFromSVG } from '../phone3d.js';
+import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
+import { loadHand } from '../hand3d.js';
+const st = document.getElementById('st');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setSize(1920, 1080); st.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(16, 1920 / 1080, 500, 20000);
+camera.position.set(0, 0, 540 / Math.tan(THREE.MathUtils.degToRad(8)));
+setupStudio(THREE, renderer, scene, RoomEnvironment);
+const Q0 = new URLSearchParams(location.search);
+const logo = logoShapesFromSVG(THREE, SVGLoader, await (await fetch('../../../assets/brand/genui-logo.svg')).text());
+const phone = createPhone(THREE, { variant: 'genui', logo, finish: Q0.get('finish') || 'dark' });
+phone.setAgentGlow(0.3);
+const rig = new THREE.Group(); rig.add(phone.group); scene.add(rig);
+const Q = new URLSearchParams(location.search);
+const hand = await loadHand(THREE, GLTFLoader, `../../../assets/models/hand/${Q.get('side') || 'right'}.glb`, { side: Q.get('side') || 'right' });
+hand.holdPhone(phone, { mirror: Q.has('mirror') });
+const d = THREE.MathUtils.degToRad;
+const state = { pose: {}, pos: [300, -200, -60], rot: [0, 0, 0], rig: { s: 0.8, rx: 0, ry: 0, rz: 0, x: 0, y: 0 } };
+function apply() {
+  if (state.free) { hand.pose(state.pose); hand.root.position.set(...state.pos); hand.root.rotation.set(d(state.rot[0]), d(state.rot[1]), d(state.rot[2]), 'YXZ'); }
+  else hand.thumb(state.thumb || {});
+  const r = state.rig; rig.position.set(r.x, r.y, 0); rig.scale.setScalar(r.s); rig.rotation.set(d(r.rx), d(r.ry), d(r.rz));
+  renderer.render(scene, camera);
+  return hand.jointInRoot('thumb-tip').toArray().map((v) => +v.toFixed(1));
+}
+window.lab = { set(o) { Object.assign(state, o); if (o.rig) state.rig = { ...state.rig, ...o.rig }; return apply(); }, state, hand, phone, THREE,
+  tip(name) { phone.group.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(phone.group.matrixWorld).invert(); return new THREE.Vector3().setFromMatrixPosition(hand.bones[name].matrixWorld).applyMatrix4(inv).toArray().map((v) => +v.toFixed(1)); } };
+apply();
+// 预设视角(stills.mjs 用 renderAt(序号) 截图):0 背面,1 侧面看按键,2 正面握持
+const VIEWS = [
+  { rig: { x: 0, y: 10, rx: 12, ry: 168, rz: 0, s: 1.05 }, hand: false },
+  { rig: { x: -60, y: 0, rx: 6, ry: -58, rz: 0, s: 1.05 }, hand: false },
+  { rig: { x: -120, y: 30, rx: 4, ry: -16, rz: 0, s: 1.0 }, hand: true },
+  { rig: { x: 60, y: 0, rx: 0, ry: 0, rz: 0, s: 0.95 }, hand: true },       // 3 正面(加 ?ghost 机身半透明,对照用户的透明手机壳照片)
+  { rig: { x: -60, y: 0, rx: 0, ry: 180, rz: 0, s: 0.95 }, hand: true },    // 4 背面
+  { rig: { x: 180, y: 380, rx: 10, ry: 170, rz: 0, s: 2.1 }, hand: true },   // 5 手背特写(指甲、指关节上的细纹)
+  { rig: { x: 560, y: 120, rx: 4, ry: 32, rz: 0, s: 2.2 }, hand: true },     // 6 正面左侧特写(指尖勾住边框)
+  { rig: { x: -380, y: 330, rx: -20, ry: -40, rz: 0, s: 1.6 }, hand: true }, // 7 右下方特写(掌心、拇指)
+];
+if (Q0.has('ghost')) phone.group.traverse((o) => { if (o.isMesh && !o.isSkinnedMesh && !(o.material && o.material.userData && o.material.userData.uniforms)) { (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { m.transparent = true; m.opacity = 0.22; m.depthWrite = false; m.needsUpdate = true; }); } });
+window.__film = Promise.resolve({ renderAt(i) { const v = VIEWS[Math.round(i)] || VIEWS[0]; hand.root.visible = v.hand; phone.setAgentGlow(0.6); lab.set({ rig: v.rig }); } });
+</script></body></html>

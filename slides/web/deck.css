@@ -1,0 +1,163 @@
+/* 网页版幻灯片的画布和通用元素。颜色、字体、曲线都来自 design/visual/tokens.css。
+ * 版式按苹果发布会的标准(2026-12-18 用户要求):一页一件事,大标题 + 一句灰色说明,产品画面要大,多项内容用宫格;
+ * 画面上没有推导链、页码、页脚。
+ * 画布固定 1920×1080,按窗口等比缩放(deck.js)。类名一律以 dk- 开头,不和界面样式(screens.css 的 .t .d .card …)冲突。 */
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--stage-bg-2); }
+body { cursor: default; }
+body.hide-cursor { cursor: none; }
+#viewport { position: fixed; inset: 0; background: linear-gradient(180deg, var(--stage-bg) 0%, var(--stage-bg-2) 100%); }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden;
+  background: linear-gradient(180deg, var(--stage-bg) 0%, var(--stage-bg-2) 100%);
+  color: var(--ink); font-family: var(--font-cn); -webkit-font-smoothing: antialiased; }
+
+/* 一个场景一层。没轮到的场景 visibility:hidden(仍参与排版,SVG 里的字量得到宽度) */
+.dk-scene { position: absolute; inset: 0; visibility: hidden; opacity: 0; will-change: opacity, transform; }
+.dk-scene.on { visibility: visible; }
+.dk-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+
+/* 字幕式的大字:和开场视频同一套(苹方 600,关键词雾蓝的深一档,底下一道划过的雾蓝底色) */
+.dk-cap { position: absolute; left: 0; right: 0; text-align: center; font: 600 64px/1.32 var(--font-cn); letter-spacing: -0.005em; white-space: nowrap; }
+.dk-cap.sm { font-size: 44px; }
+.dk-cap.xs { font: 500 30px/1.3 var(--font-cn); color: var(--text-2); letter-spacing: .01em; }
+.dk-cap em { font-style: normal; color: var(--mist-800);
+  background: linear-gradient(transparent 64%, rgba(149, 174, 197, .42) 64%, rgba(149, 174, 197, .42) 92%, transparent 92%) no-repeat 0 0 / var(--mk, 0%) 100%; }
+.dk-ch { display: inline-block; white-space: pre; will-change: transform, opacity, filter; }
+
+/* 字标:与视频结尾同一字体 */
+.dk-word { position: absolute; left: 0; right: 0; text-align: center; font: 600 140px/1 "Inter", var(--font-num); letter-spacing: -0.035em; color: var(--ink); }
+
+/* 视频页 */
+.dk-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+
+/* 平面画法的手机(OMT 的例子页):缩放放在外层 */
+.dk-phone { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; }
+.dk-phone .pw { position: absolute; left: 0; top: 0; }
+/* One More Thing 的全家桶:电脑、平板、手表(device.css)和眼镜(kit.js 的 flatGlasses)。缩放以底边中点为原点,落点即地面 */
+.dk-dev { transform-origin: 50% 100%; }
+.dv.glasses .gl { position: absolute; left: 0; top: 0; overflow: visible; }
+.dv.glasses .hudwrap { position: absolute; }
+.dv.glasses .dshadow { left: 10%; right: 10%; top: 30%; bottom: 6%; border-radius: 40px; background: rgba(24, 32, 44, .22); filter: blur(22px); }
+.dv.glasses .floor { left: 8%; right: 8%; bottom: -12px; height: 24px; }
+.dk-label { position: absolute; left: 0; top: 0; font: 500 30px/1 var(--font-cn); color: var(--text-2); white-space: nowrap; letter-spacing: .02em; }
+
+/* 演讲者视图 */
+body.presenter { background: #f3f5f7; overflow: auto; }
+.pv { display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: auto 1fr; gap: 22px; padding: 26px 30px; height: 100vh; box-sizing: border-box; font-family: var(--font-cn); color: var(--ink); }
+.pv .bar { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 26px; font: 500 18px/1 var(--font-cn); color: var(--text-2); }
+.pv .bar b { font: 600 44px/1 var(--font-num); color: var(--ink); letter-spacing: -0.02em; }
+.pv .bar .over { color: #c2410c; }
+.pv .bar button { margin-left: auto; font: 500 16px/1 var(--font-cn); padding: 10px 16px; border-radius: 999px; border: 1px solid var(--hairline); background: #fff; cursor: pointer; }
+.pv .notes { font: 400 30px/1.6 var(--font-cn); overflow: auto; padding-right: 10px; }
+.pv .notes .pg { font: 500 18px/1 var(--font-cn); color: var(--text-3); margin-bottom: 14px; }
+.pv .notes p { margin: 0 0 .6em; }
+.pv .side { display: flex; flex-direction: column; gap: 14px; font: 400 20px/1.5 var(--font-cn); color: var(--text-2); }
+.pv .side .nx { padding: 18px 20px; background: #fff; border-radius: 22px; corner-shape: squircle; box-shadow: inset 0 0 0 1px var(--hairline); }
+.pv .side .nx b { display: block; font: 500 16px/1 var(--font-cn); color: var(--text-3); margin-bottom: 8px; }
+
+/* 3D 机身上的屏幕:内容放在 .lay 里(同视频的 film.css) */
+.dk-scene .screen > .lay { position: absolute; inset: 0; }
+/* 字标和课程名 */
+.dk-cap.word { font: 600 140px/1.1 "Inter", var(--font-num); letter-spacing: -0.035em; }
+.dk-cap.word.mid { font-size: 60px; }
+.dk-cap.course { font: 400 120px/1.2 var(--font-display); letter-spacing: .14em; }
+
+/* ================= 发布会式的版式:每页一行标题(.kn-title.solo),其余全是图示和关键词 ================= */
+.kn-title { font: 600 84px/1.18 var(--font-cn); letter-spacing: -0.012em; color: var(--ink); }
+
+/* 封面、视频后停留页和结尾:标志、宣传语、底部的姓名学号 / 课程信息 / 谢谢 */
+.kn-cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.kn-cover .logo { height: 250px; margin-top: -64px; will-change: opacity, transform; }
+.kn-cover .wordmark { margin-top: -64px; font: 600 156px/1 "Inter", var(--font-num); letter-spacing: -0.035em; color: var(--ink); will-change: opacity, transform; }
+/* 宣传语"一切皆生成"(2026-12-19 用户:要抓住所有听众的注意力):墨黑、加粗、比原来大一号 */
+.kn-cover .tag { margin-top: 56px; font: 600 66px/1.3 var(--font-display); letter-spacing: .24em; text-indent: .24em; color: var(--ink); will-change: opacity, transform; }
+.kn-cover .foot { position: absolute; left: 0; right: 0; bottom: 76px; display: flex; flex-direction: column; align-items: center; gap: 16px; will-change: opacity, transform; }
+.kn-cover .author { font: 600 36px/1.2 var(--font-cn); color: rgba(20, 24, 29, 0.72); letter-spacing: .12em; }
+.kn-cover .foot .meta { position: static; font: 500 28px/1.2 var(--font-cn); color: rgba(20, 24, 29, 0.52); letter-spacing: .08em; }
+.kn-cover .meta { position: absolute; left: 0; right: 0; bottom: 92px; font: 500 32px/1.2 var(--font-cn); color: rgba(20, 24, 29, 0.54); letter-spacing: .08em; }
+.kn-cover.end .logo { margin-top: -40px; }
+/* 结尾(2026-12-19 用户):"谢谢"更醒目,下面再放一次姓名和学号,比"谢谢"小 */
+.kn-cover.end .foot { bottom: 84px; gap: 22px; }
+.kn-cover.end .thanks { font: 600 76px/1.1 var(--font-cn); color: var(--ink); letter-spacing: .3em; text-indent: .3em; }
+.kn-cover.end .author { font: 500 30px/1.2 var(--font-cn); color: rgba(20, 24, 29, 0.56); letter-spacing: .12em; }
+
+/* 视频播完后的停留页:标志 + 宣传语 + 三张核心关键词卡片 */
+.kn-cover.hold .logo { height: 204px; margin-top: -20px; }
+.kn-cover.hold .tag { margin-top: 40px; font-size: 54px; }
+.kn-pillars { margin-top: 76px; display: flex; gap: 36px; align-items: stretch; }
+.kn-pillar { width: 340px; padding: 34px 30px 32px; box-sizing: border-box; border-radius: 36px; corner-shape: squircle;
+  background: #fff; box-shadow: inset 0 0 0 2px rgba(20, 24, 29, .10), 0 18px 42px rgba(20, 30, 45, .06);
+  display: flex; flex-direction: column; align-items: center; text-align: center; will-change: opacity, transform; }
+.kn-pillar .ic { width: 52px; height: 52px; color: var(--ink); }
+.kn-pillar b { margin-top: 22px; font: 600 36px/1.2 var(--font-cn); color: var(--ink); letter-spacing: .01em; }
+.kn-pillar small { margin-top: 10px; font: 500 28px/1.3 var(--font-cn); color: rgba(20, 24, 29, 0.56); letter-spacing: .02em; }
+.kn-pillar.ai { background: var(--mist-50); box-shadow: inset 0 0 0 2.5px var(--agent), 0 18px 46px rgba(149, 174, 197, .20); }
+.kn-pillar.ai .ic, .kn-pillar.ai b { color: var(--agent-ink); }
+
+/* 一句话的大字页(One more thing) */
+.kn-statement { position: absolute; left: 160px; right: 160px; top: 50%; transform: translateY(-50%); text-align: center; font: 600 120px/1.2 var(--font-cn); letter-spacing: -0.02em; color: var(--ink); }
+
+/* 还没做的页:标题照常,底下一行小字 */
+.kn-todo { position: absolute; left: 160px; bottom: 96px; font: 500 24px/1 var(--font-cn); color: var(--text-3); letter-spacing: .04em; }
+
+.kn-title.solo .to { display: inline-block; margin: 0 .32em; color: var(--agent); font-weight: 500; transform: translateY(-.04em); }
+.kn-title.solo { position: absolute; left: 112px; top: 84px; font: 600 60px/1.15 var(--font-cn); letter-spacing: -0.012em; color: var(--ink); white-space: nowrap; will-change: opacity, transform; }
+
+/* 图上的关键词 */
+.kn-kw { position: absolute; left: 0; top: 0; white-space: nowrap; text-align: center; will-change: opacity, transform; }
+.kn-kw b { display: block; font: 600 38px/1.2 var(--font-cn); color: var(--ink); letter-spacing: .01em; }
+.kn-kw small { display: block; margin-top: 8px; font: 500 30px/1.3 var(--font-cn); color: rgba(20, 24, 29, 0.56); letter-spacing: .02em; }
+.kn-kw small svg { width: 27px; height: 27px; margin-right: 6px; vertical-align: -5px; }
+.kn-kw.l { text-align: left; } .kn-kw.r { text-align: right; }
+.kn-kw.ai b { color: var(--agent-ink); }
+.kn-kw.big b { font-size: 52px; }
+.kn-kw.huge b { font: 600 132px/1 "Inter", var(--font-num); letter-spacing: 0; }
+.kn-kw.mute b { color: rgba(20, 24, 29, 0.56); }
+.kn-kw.note b { font: 600 32px/1.2 var(--font-cn); color: var(--agent-ink); letter-spacing: .04em; }
+.kn-kw .x { text-decoration: line-through; text-decoration-thickness: 3px; text-decoration-color: rgba(20, 24, 29, .45); }
+
+/* 胶囊形的关键词 */
+.kn-chip { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 10px; height: 58px; padding: 0 28px; box-sizing: border-box; border-radius: 999px;
+  background: #fff; box-shadow: inset 0 0 0 2px rgba(20, 24, 29, .12); font: 600 28px/1 var(--font-cn); color: var(--ink); white-space: nowrap; will-change: opacity, transform; }
+.kn-chip.ai { background: var(--mist-50); box-shadow: inset 0 0 0 2.5px var(--agent); color: var(--agent-ink); }
+.kn-chip.ink { background: var(--ink); box-shadow: none; color: #fff; }
+.kn-chip svg { width: 28px; height: 28px; }
+.kn-chip.lg { height: 66px; padding: 0 32px; gap: 12px; font-size: 32px; } .kn-chip.lg svg { width: 32px; height: 32px; }
+
+/* 一排小人(团队人数)和换上去的 Claude、ChatGPT 标志 */
+.kn-team { display: flex; gap: 6px; color: rgba(20, 24, 29, .72); }
+.kn-team .m { position: relative; width: 40px; height: 40px; }
+.kn-team .m > * { position: absolute; inset: 0; width: 40px; height: 40px; }
+.kn-team .m img { object-fit: contain; }
+
+/* 图层旁的标注:名字 + 团队一行,功能一行 */
+.kn-layer { position: absolute; left: 0; top: 0; white-space: nowrap; will-change: opacity, transform; }
+.kn-layer .hd { display: flex; align-items: center; gap: 22px; }
+.kn-layer .hd b { font: 600 44px/1.1 var(--font-cn); color: var(--ink); letter-spacing: .01em; }
+.kn-layer .fn { margin-top: 12px; font: 500 30px/1.3 var(--font-cn); color: rgba(20, 24, 29, 0.56); letter-spacing: .03em; }
+.kn-layer.ai .hd b { color: var(--agent-ink); }
+/* 第 4 页:接管前端的两个 AI 标志落到那一层上的徽章(白底、雾蓝描边、柔和光晕,和图上的 AI 节点同一种样子,只是大得多) */
+.kn-aibadge { position: absolute; left: 0; top: 0; width: 132px; height: 132px; margin: -66px 0 0 -66px; visibility: hidden; opacity: 0; will-change: transform, opacity; }
+.kn-aibadge .disc { position: absolute; inset: 0; border-radius: 50%; background: #fff; display: grid; place-items: center;
+  box-shadow: 0 0 0 3px var(--agent), 0 0 0 11px rgba(149, 174, 197, .18), 0 18px 40px rgba(46, 72, 98, .28), 0 0 70px rgba(149, 174, 197, .75); }
+.kn-aibadge img { width: 60%; height: 60%; object-fit: contain; }
+.kn-aibadge .sh { position: absolute; left: 6%; right: 6%; bottom: -34px; height: 34px; border-radius: 50%; opacity: var(--land, 0);
+  background: radial-gradient(closest-side, rgba(46, 72, 98, .42), rgba(46, 72, 98, 0)); }
+
+/* One more thing:原来的无衬线粗体(Inter) */
+.kn-statement.latin { font: 600 140px/1.1 "Inter", var(--font-num); letter-spacing: -0.04em; }
+.kn-statement.songti { font: 400 96px/1.35 var(--font-display); letter-spacing: .08em; }
+/* 三层界面(第 8 页):一块一块的圆角矩形,名字墨黑,下面灰色小字 */
+.kn-tier { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: 0 32px; border-radius: 30px; corner-shape: squircle;
+  background: #fff; box-shadow: inset 0 0 0 2px rgba(20, 24, 29, .12); overflow: hidden; }
+.kn-tier b { font: 600 36px/1.15 var(--font-cn); color: var(--ink); }
+.kn-tier small { margin-top: 6px; font: 500 28px/1.2 var(--font-cn); color: rgba(20, 24, 29, 0.56); }
+.kn-tier.ai { background: var(--mist-50); box-shadow: inset 0 0 0 2.5px var(--agent); }
+.kn-tier.ai b { color: var(--agent-ink); }
+.kn-tier.ink { background: var(--ink); box-shadow: none; }
+.kn-tier.ink b { color: #fff; } .kn-tier.ink small { color: rgba(255, 255, 255, .72); }
+/* 层里右边的竖刻度条:这一层占多少 */
+.kn-tier { position: absolute; }
+.kn-tier .meter { position: absolute; right: 30px; top: 26px; bottom: 26px; width: 12px; border-radius: 999px; background: rgba(20, 24, 29, .08); overflow: hidden; }
+.kn-tier .meter > i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 999px; background: rgba(20, 24, 29, .55); }
+.kn-tier.ai .meter { background: rgba(149, 174, 197, .22); } .kn-tier.ai .meter > i { background: var(--agent); }
+.kn-tier.ink .meter { background: rgba(255, 255, 255, .16); } .kn-tier.ink .meter > i { background: rgba(255, 255, 255, .85); }

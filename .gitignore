@@ -1,0 +1,22 @@
+# 依赖
+node_modules/
+
+# 渲染出的视频与打包提交目录:随时可以重新生成(成片另存在用户的下载目录)
+demo/opening-video/out/
+demo/opening-video/remotion/out/
+demo/opening-video/hyperframes/renders/
+GenUI-期末汇报提交/
+
+# HyperFrames 渲染前从唯一来源复制的副本(sync-data.mjs 每次重新生成)和它自己的缓存
+demo/opening-video/hyperframes/data/
+demo/opening-video/hyperframes/.hyperframes/
+
+# 系统文件
+.DS_Store
+__pycache__/
+
+# 密钥和本机设置
+.env
+.env.*
+CLAUDE.local.md
+.claude/settings.local.json

@@ -1,0 +1,203 @@
+/* 设备(唯一来源):iPhone 16 Pro 的机身比例,以及两套按键。变量在 tokens.css。
+ *
+ * 结构:
+ *   <div class="pw [old]">                      old = 开场的旧手机(原样的 iPhone 16 Pro);不写 = GenUI 手机
+ *     <div class="pshadow"></div>
+ *     <span class="key ..."></span> ...          按键,见下
+ *     <div class="phone" data-sq><div class="glassface" data-sq><div class="screen" data-sq> 界面 </div></div></div>
+ *   </div>
+ *
+ * 旧手机的按键:左 k-action、k-volup、k-voldown;右 k-side。不画独立的相机控制键(用户要求)。屏幕顶部有灵动岛 .island。
+ * GenUI 手机的按键(重新设计):左 k-power(小)、k-volup、k-voldown;右侧只有一个 k-agent(主题色的长键)。
+ *   正面是一整块屏幕,没有灵动岛,没有开孔(摄像头和面容识别在屏幕下方)。
+ *
+ * 这里是正面的平面画法(样张、2D 镜头用)。视频里的 3D 机身(背板、侧边、按键、摄像头)在 phone3d.js,
+ * 尺寸和圆角取同一组变量:屏幕圆角 --phone-r-screen,前玻璃、机身与它同心。
+ * 圆角分两类(见 tokens.css):机身、屏幕、小组件、图标是圆角矩形(超椭圆);按键、灵动岛、角标是胶囊(data-cap,连续曲率胶囊)。
+ */
+.pw { position: relative; flex: none;
+  width: calc(var(--phone-w) + 2 * (var(--phone-bezel) + var(--phone-frame)));
+  height: calc(var(--phone-h) + 2 * (var(--phone-bezel) + var(--phone-frame))); }
+.pshadow { position: absolute; left: 7%; right: 7%; top: 12%; bottom: -3%; border-radius: var(--phone-r-body); corner-shape: squircle; background: rgba(24, 32, 44, .36); filter: blur(46px); }
+
+/* 铝合金中框:GenUI 手机是雾蓝色,旧手机是银白色 */
+.phone, .glassface, .screen { corner-shape: squircle; }
+.phone, .glassface { box-sizing: border-box; }   /* 尺寸含内边距:不依赖页面有没有全局 border-box(幻灯片没有),否则前玻璃会多出 14px 盖住右、下两边的中框 */
+.phone { position: absolute; inset: 0; padding: var(--phone-frame); border-radius: var(--phone-r-body);
+  background: var(--metal-genui);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55), inset 0 0 0 2px rgba(20, 30, 45, .10); }
+.pw.old .phone { background: linear-gradient(105deg, #d9dadd 0%, #f3f3f4 16%, #c6c7cb 38%, #e9e9eb 62%, #bbbcc1 84%, #dcdde0 100%); }
+.glassface { width: 100%; height: 100%; background: #050506; padding: var(--phone-bezel); border-radius: var(--phone-r-glass);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); }
+.screen { position: relative; width: var(--phone-w); height: var(--phone-h); overflow: hidden; border-radius: var(--phone-r-screen);
+  background: var(--wall-base) url("../../assets/wallpapers/wall-user-dark.png") center / cover no-repeat;
+  /* 深色壁纸上的界面:白字(变量见 tokens.css 的"屏幕上") */
+  --text-1: var(--screen-text-1); --text-2: var(--screen-text-2); --text-3: var(--screen-text-3);
+  --hairline: var(--screen-hairline); --agent-ink: var(--screen-agent-ink); color: var(--text-1); }
+.pw.old .screen, .screen.old { color: #fff; }   /* 旧手机和 GenUI 手机同一张壁纸(2026-11-18 起) */
+/* 浅色一套:用户的浅色壁纸,界面恢复墨黑字(tokens.css 的原值) */
+.screen.light { background-color: var(--wall-base-light); background-image: url("../../assets/wallpapers/wall-user-light.png");
+  --text-1: #14181d; --text-2: rgba(20, 24, 29, 0.58); --text-3: rgba(20, 24, 29, 0.38); --hairline: rgba(20, 24, 29, 0.10); --agent-ink: #4d6f8f; color: var(--text-1); }
+.screen.light.old { color: #fff; }
+
+/* 天线断点 */
+.phone::before, .phone::after { content: ""; position: absolute; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, rgba(20,30,45,.22) 0 6px, transparent 6px calc(100% - 6px), rgba(20,30,45,.22) calc(100% - 6px)); }
+.phone::before { top: 132px; } .phone::after { bottom: 132px; }     /* 落在圆角结束之后的直边上 */
+
+/* ---------- 按键 ---------- */
+.key { position: absolute; width: 4px; border-radius: var(--r-chip); z-index: 0;
+  background: linear-gradient(180deg, #e3eaf0, #b3c4d4 50%, #d0dbe5); box-shadow: inset 0 0 0 .5px rgba(20, 30, 45, .28); }
+.pw.old .key { background: linear-gradient(180deg, #efeff0, #c4c5c9 50%, #dedfe2); }
+.key.k-action, .key.k-power, .key.k-volup, .key.k-voldown { left: -3px; }
+.key.k-side, .key.k-agent { right: -3px; }
+.key.k-action, .key.k-power { top: 176px; height: 32px; }
+.key.k-volup   { top: 238px; height: 58px; }
+.key.k-voldown { top: 310px; height: 58px; }
+.key.k-side    { top: 262px; height: 96px; }
+/* Agent 键:右侧唯一的键,主题色,比电源键长 */
+.key.k-agent   { top: 250px; height: 112px; width: 5px; right: -4px;
+  background: linear-gradient(180deg, #b7cbdc, var(--agent) 45%, #7896b3); box-shadow: inset 0 0 0 .5px rgba(30, 50, 75, .35); }
+/* Agent 键的柔光:按键本身被裁成连续曲率胶囊,外发光会被裁掉,所以光晕画在机身外层的伪元素上,位置与按键一致 */
+.key.k-agent.pressed { right: -2px; }   /* 按住:向内缩 2px */
+.pw:has(> .k-agent)::after { content: ""; position: absolute; top: 250px; height: 112px; width: 5px; right: -4px; border-radius: 999px;
+  box-shadow: 0 0 16px var(--agent-glow); pointer-events: none; z-index: 0; }
+
+/* Agent 键按下后的系统提示(屏幕边缘流光 + 玻璃流光)是动态的,画法在 agentcue.js,不在这里。 */
+
+/* ---------- 状态栏 ---------- */
+.status { position: absolute; top: 0; left: 0; right: 0; height: 54px; z-index: 5; pointer-events: none; color: inherit; }
+.status .tm { position: absolute; left: 0; width: 126px; top: 20px; text-align: center; font: 600 17px/22px var(--font-num); letter-spacing: -0.02em; }
+.status .ic { position: absolute; right: 30px; top: 23px; height: 14px; display: flex; gap: 6px; align-items: center; }
+.status svg { display: block; height: 12.5px; width: auto; fill: currentColor; }
+.status .bat { height: 13px; }
+/* 灵动岛:只有旧手机有 */
+.island { position: absolute; top: 11px; left: 50%; width: 126px; height: 37px; margin-left: -63px; border-radius: var(--r-chip); background: #000; z-index: 6; }
+.island::after { content: ""; position: absolute; right: 12px; top: 12.5px; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #1c2233, #07080d 60%); box-shadow: inset 0 0 0 1px rgba(80, 90, 130, .25); }
+
+/* ---------- 旧手机的主屏幕(系统界面原样) ---------- */
+.ios { position: absolute; inset: 0; font-family: var(--font-num); }
+.ios .widgets { position: absolute; top: 89px; left: 28px; right: 28px; display: flex; justify-content: space-between; }
+/* 小组件(2026-11-18 重画):iOS 浅色外观的白色卡片;深色一套(.screen 没有 .light)换成深色卡片 */
+.ios .widget { box-sizing: border-box; width: 159px; height: 159px; border-radius: var(--r-widget); corner-shape: squircle; position: relative; overflow: hidden;
+  background: #fff; color: #1c1c1e; box-shadow: 0 10px 26px rgba(20, 40, 70, .16), 0 1px 3px rgba(20, 40, 70, .08); }
+.ios .wlabel { position: absolute; top: 257px; width: 159px; text-align: center; font: 500 12px/1 var(--font-cn); text-shadow: 0 1px 3px rgba(0, 0, 0, .4); }
+.ios .w-rem { padding: 13px 14px 12px 15px; }
+.ios .w-rem .hd { display: flex; justify-content: space-between; align-items: center; }
+.ios .w-rem .hd svg { width: 27px; height: 27px; display: block; }
+.ios .w-rem .hd b { font: 700 26px/1 var(--font-num); letter-spacing: -0.01em; }
+.ios .w-rem .ttl { margin-top: 7px; font: 700 15px/1.2 var(--font-cn); color: #0a84ff; }
+.ios .w-rem ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 9px; }
+.ios .w-rem li { display: flex; align-items: center; gap: 8px; font: 400 13px/1.15 var(--font-cn); white-space: nowrap; }
+.ios .w-rem li::before { content: ""; flex: none; width: 15px; height: 15px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid #c7c7cc; }
+.ios .w-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ios .w-map .place { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 8px 12px 9px; border-radius: var(--r-inset); corner-shape: squircle;
+  background: rgba(255, 255, 255, .86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 2px 8px rgba(0, 0, 0, .08); }
+.ios .w-map .place b { display: block; font: 600 14px/1.25 var(--font-cn); color: #1c1c1e; }
+.ios .w-map .place small { display: block; font: 400 12px/1.3 var(--font-cn); color: #8e8e93; }
+/* 地图的颜色:浅色 */
+.ios .m-bg { fill: #f2efe9; } .ios .m-block { fill: #e7e2d9; } .ios .m-park { fill: #cfe7c2; }
+.ios .m-water { fill: none; stroke: #b3d5f1; stroke-width: 13; stroke-linecap: round; }
+.ios .m-road-o { stroke: #ddd7cd; stroke-width: 7; fill: none; } .ios .m-road { stroke: #fff; stroke-width: 5; fill: none; }
+.ios .m-major-o { stroke: #eec77c; stroke-width: 10; fill: none; } .ios .m-major { stroke: #fde4a6; stroke-width: 8; fill: none; }
+.ios .m-halo { fill: rgba(10, 132, 255, .16); } .ios .m-pin { fill: #0a84ff; }
+/* 深色一套 */
+.screen:not(.light) .ios .widget { background: #1c1c1e; color: #fff; box-shadow: 0 10px 26px rgba(0, 0, 0, .35), inset 0 0 0 .5px rgba(255, 255, 255, .12); }
+.screen:not(.light) .ios .w-rem li::before { border-color: #48484a; }
+.screen:not(.light) .ios .w-map .place { background: rgba(28, 28, 30, .82); }
+.screen:not(.light) .ios .w-map .place b { color: #fff; }
+.screen:not(.light) .ios .m-bg { fill: #2a2d33; } .screen:not(.light) .ios .m-block { fill: #33373e; } .screen:not(.light) .ios .m-park { fill: #2c4234; }
+.screen:not(.light) .ios .m-water { stroke: #23384c; } .screen:not(.light) .ios .m-road-o { stroke: #24272c; } .screen:not(.light) .ios .m-road { stroke: #444a53; }
+.screen:not(.light) .ios .m-major-o { stroke: #4a4433; } .screen:not(.light) .ios .m-major { stroke: #6b6248; }
+.ios .apps { position: absolute; top: 285px; left: 30px; right: 30px; display: grid; grid-template-columns: repeat(4, 62px); justify-content: space-between; row-gap: 36px; }
+.ios .app { position: relative; width: 62px; height: 62px; }
+.ios .app img { display: block; width: 62px; height: 62px; border-radius: var(--r-icon); corner-shape: squircle; box-shadow: 0 4px 10px rgba(0, 0, 0, .22), 0 0 0 .5px rgba(255, 255, 255, .18); }
+.ios .app span { position: absolute; top: 67px; left: -16px; right: -16px; text-align: center; font: 500 12px/1.2 var(--font-cn); color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .45); white-space: nowrap; }
+.ios .badge { position: absolute; top: -8px; right: -9px; min-width: 24px; height: 24px; padding: 0 7px; border-radius: var(--r-chip); background: var(--danger); color: #fff; font: 500 15px/24px var(--font-num); text-align: center; z-index: 1; }
+.ios .search { position: absolute; left: 50%; top: 708px; width: 62px; height: 30px; margin-left: -31px; display: flex; align-items: center; justify-content: center; gap: 4px; font: 500 12px/1 var(--font-cn); color: rgba(255, 255, 255, .86); }
+.ios .search svg { width: 10px; height: 10px; }
+.ios .dock { position: absolute; left: 17px; right: 17px; bottom: 15px; height: 99px; padding: 18px 19px 0; display: flex; justify-content: space-between; }
+
+/* ---------- 同一家族的其他设备(2026-12-19,汇报 One More Thing:用户要"苹果全家桶 + AI 眼镜"叠放,全部运行 GenUI) ----------
+ * 电脑、平板、手表的正面平面画法。和 GenUI 手机同一种雾蓝抛光金属(--metal-genui)、同一张浅色壁纸;
+ * 正面同样是一整块干净的屏幕,没有刘海、开孔和任何标志。眼镜是一张 SVG,画法在 slides/web/kit.js 的 flatGlasses()。
+ * 屏幕尺寸按真机比例;尺寸由外层 .dv 决定,幻灯片里整体缩放(kit.js 的 flatDevice())。
+ * 圆角统一(2026-12-19 用户:全家桶的圆角要一致):机身圆角是变量 --dv-r(各设备的逻辑像素),全家福里按各自的缩放换算,
+ *   让每台设备在画面上的机身圆角都和 GenUI 手机的一样大;黑边、屏幕的圆角与机身同心(= --dv-r 减去到机身外缘的距离)。
+ *   单独使用时 --dv-r 取下面各自的默认值。
+ *   电脑  .dv.mac  1322 × 1144:屏幕盖 1322 × 852(屏幕 1280 × 798,16:10,上 18、左右 16、下 26 的黑边,5 的金属边);
+ *         下面是键盘那一面(2026-12-19 用户:正面看不出是电脑):一张俯视的平面图(铝面、键盘、触控板),绕铰链向前放倒 75°,
+ *         在 8000px 的透视里,靠前的一边更宽;前沿是机身的正面,正中一道开合用的凹口。高度 1144 是放倒后最前沿在画面上的位置
+ *   平板  .dv.tab   664 × 924:屏幕 600 × 860(竖放),四周 26 的黑边,6 的金属边;顶边一个电源键,右边两个音量键
+ *   手表  .dv.watch 262 × 544:屏幕 200 × 242,14 的黑边,9 的金属表壳;右边表冠和侧键,上下各露出一段运动表带(两头渐暗,像是绕到了后面)
+ * 结构:<div class="dv mac|tab|watch"><div class="dshadow"></div> 机身 … <div class="screen light mac|tab|watch" data-sq> 界面 </div> … <div class="floor"></div></div> */
+.dv { position: absolute; left: 0; top: 0; }
+.dv .dshadow { position: absolute; left: 8%; right: 8%; top: 12%; bottom: 0; border-radius: 80px; background: rgba(24, 32, 44, .26); filter: blur(44px); }
+.dv .floor { position: absolute; left: 6%; right: 6%; bottom: -16px; height: 32px; border-radius: 50%; background: radial-gradient(closest-side, rgba(20, 28, 40, .34), rgba(20, 28, 40, .12) 55%, rgba(20, 28, 40, 0)); }
+.dv .bz { box-sizing: border-box; width: 100%; height: 100%; background: #050506; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); }
+/* 前玻璃上一道很淡的斜向反光(盖住黑边和屏幕,只提亮,不挡界面) */
+.dv .sheen { position: absolute; pointer-events: none; z-index: 2; background: linear-gradient(118deg, rgba(255, 255, 255, .13) 0%, rgba(255, 255, 255, .04) 26%, rgba(255, 255, 255, 0) 42%); }
+.dv .metal { box-sizing: border-box; background: var(--metal-genui); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55), inset 0 0 0 2px rgba(20, 30, 45, .10); }
+.dv .key { z-index: 0; }
+
+/* 电脑 */
+.dv.mac { --dv-r: 84px; width: 1322px; height: 1144px; perspective: 8000px; perspective-origin: 50% 852px; }
+.dv.mac .dshadow { left: 4%; right: 4%; top: 10%; bottom: 4%; }
+.dv.mac .lid { position: absolute; left: 0; top: 0; width: 1322px; height: 852px; padding: 5px; border-radius: var(--dv-r); }
+.dv.mac .bz { padding: 18px 16px 26px; border-radius: calc(var(--dv-r) - 5px); }
+.dv.mac .sheen { left: 5px; top: 5px; width: 1312px; height: 842px; border-radius: calc(var(--dv-r) - 5px); }
+.screen.mac { width: 1280px; height: 798px; border-radius: calc(var(--dv-r) - 22px); }
+/* 键盘那一面(俯视的平面图,放倒后才是画面上看到的样子):雾蓝铝面,黑色键盘,下方触控板;前沿是机身正面 */
+.dv.mac .deck { position: absolute; left: 0; top: 834px; width: 1322px; height: 925px; box-sizing: border-box; border-radius: var(--dv-r);
+  transform-origin: 50% 0; transform: rotateX(75deg);
+  background: linear-gradient(180deg, #b9c8d6 0%, #d9e2ea 16%, #e8eef3 55%, #dfe7ee 88%, #cbd7e2 100%);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .7), inset 0 0 0 4px rgba(20, 30, 45, .08); }
+.dv.mac .kbd { position: absolute; left: 92px; right: 92px; top: 74px; height: 392px; box-sizing: border-box; padding: 14px; border-radius: 26px;
+  background: #3a434d; box-shadow: inset 0 3px 6px rgba(0, 0, 0, .35); display: flex; flex-direction: column; gap: 10px; }
+.dv.mac .kbd .r { display: flex; gap: 10px; flex: 1; }
+.dv.mac .kbd .r.fn { flex: .6; }
+.dv.mac .kbd b { flex: 1; border-radius: 10px; background: linear-gradient(180deg, #252c34, #14191e); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .16); }
+.dv.mac .pad { position: absolute; left: 50%; top: 514px; width: 540px; height: 340px; margin-left: -270px; border-radius: 36px;
+  background: linear-gradient(180deg, #ccd8e3, #dae3eb); box-shadow: inset 0 0 0 2px rgba(20, 30, 45, .14), inset 0 3px 0 rgba(255, 255, 255, .5); }
+/* 机身正面:不放进键盘面里(Safari 给键盘面裁圆角会压平里面的 3D),单独一块,变换等于"随键盘面放倒、移到最前沿、再向下翻 90°" */
+.dv.mac .lip { position: absolute; left: 3%; right: 3%; top: 834px; height: 46px; transform-origin: 50% 0; transform: rotateX(75deg) translateY(925px) rotateX(-90deg);
+  border-radius: 0 0 20px 20px; background: linear-gradient(180deg, #b0c2d2 0%, #97adc1 60%, #8197ab 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .5); }
+.dv.mac .scoop { position: absolute; left: 50%; top: 0; width: 230px; height: 14px; margin-left: -115px; border-radius: 0 0 16px 16px;
+  background: linear-gradient(180deg, #7a90a5, #a9bccd); box-shadow: inset 0 2px 3px rgba(20, 30, 45, .3); }
+.dv.mac .floor { left: -6%; right: -6%; bottom: -20px; height: 40px; }
+
+/* 平板 */
+.dv.tab { width: 664px; height: 924px; }
+.dv.tab { --dv-r: 46px; }
+.dv.tab .shell { position: absolute; inset: 0; padding: 6px; border-radius: var(--dv-r); }
+.dv.tab .bz { padding: 26px; border-radius: calc(var(--dv-r) - 6px); }
+.dv.tab .sheen { inset: 6px; border-radius: calc(var(--dv-r) - 6px); }
+.screen.tab { width: 600px; height: 860px; border-radius: calc(var(--dv-r) - 32px); }
+.dv.tab .k-top { top: -3px; right: 96px; width: 74px; height: 4px; background: linear-gradient(90deg, #e3eaf0, #b3c4d4 50%, #d0dbe5); }
+.dv.tab .k-vu, .dv.tab .k-vd { right: -3px; height: 58px; }
+.dv.tab .k-vu { top: 128px; } .dv.tab .k-vd { top: 198px; }
+
+/* 手表 */
+.dv.watch { width: 262px; height: 544px; }
+.dv.watch .dshadow { left: 14%; right: 18%; top: 22%; bottom: 14%; border-radius: 70px; }
+.dv.watch .band { position: absolute; left: 45px; width: 156px; height: 172px; border-radius: 26px; z-index: 0;
+  background: linear-gradient(90deg, #7c95ad 0%, #a3b8cb 9%, #c3d2df 30%, #d0dce6 50%, #c0cfdd 70%, #9fb4c8 91%, #7d96ae 100%);
+  box-shadow: inset 0 0 0 1px rgba(30, 48, 70, .12); }
+.dv.watch .band::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.dv.watch .band.top { top: 0; }
+.dv.watch .band.top::after { background: linear-gradient(180deg, rgba(30, 46, 66, .62) 0%, rgba(30, 46, 66, .3) 12%, rgba(30, 46, 66, .08) 34%, rgba(30, 46, 66, 0) 52%, rgba(30, 46, 66, .1) 80%, rgba(30, 46, 66, .26) 100%); }
+.dv.watch .band.bot { bottom: 0; }
+.dv.watch .band.bot::after { background: linear-gradient(0deg, rgba(30, 46, 66, .66) 0%, rgba(30, 46, 66, .32) 12%, rgba(30, 46, 66, .08) 34%, rgba(30, 46, 66, 0) 52%, rgba(30, 46, 66, .1) 80%, rgba(30, 46, 66, .26) 100%); }
+/* 表带的一个孔(运动表带的样子),在下面一段 */
+.dv.watch .band.bot i { position: absolute; left: 50%; bottom: 44px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #7d95ab; box-shadow: inset 0 1px 2px rgba(20, 30, 45, .45); }
+.dv.watch { --dv-r: 78px; }
+.dv.watch .case { position: absolute; left: 0; top: 128px; width: 246px; height: 288px; padding: 9px; border-radius: var(--dv-r); z-index: 1;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6), inset 0 0 0 2px rgba(20, 30, 45, .12), 0 2px 0 rgba(20, 30, 45, .08); }
+.dv.watch .bz { padding: 14px 14px; border-radius: calc(var(--dv-r) - 9px); }
+.dv.watch .sheen { left: 9px; top: 137px; width: 228px; height: 270px; border-radius: calc(var(--dv-r) - 9px); z-index: 2; }
+.screen.watch { width: 200px; height: 242px; border-radius: calc(var(--dv-r) - 23px); }
+/* 表冠:从正面看是侧面的一截圆柱,滚花是横纹 */
+.dv.watch .crown { position: absolute; left: 240px; top: 194px; width: 15px; height: 50px; border-radius: 4px; z-index: 0;
+  background: repeating-linear-gradient(180deg, #dfe7ee 0 2px, #9fb3c6 2px 4px); box-shadow: inset -2px 0 0 rgba(20, 30, 45, .18), inset 0 0 0 .5px rgba(20, 30, 45, .3); }
+.dv.watch .k-side { right: 14px; top: 268px; height: 72px; width: 5px; }
+.dv.watch .floor { left: 18%; right: 22%; bottom: -10px; height: 22px; }

@@ -1,0 +1,182 @@
+/* GenUI Glass — 设计变量(唯一来源)· 浅色
+ * 两个视频版本(HyperFrames / Remotion)都从这里取值,不要在各自代码里另写一套。
+ * 说明见 design/visual/design-system.md
+ *
+ * 配色只有三样:雾白、墨黑、一点雾蓝。
+ *   雾白 = 画布和界面的底
+ *   墨黑 = 文字、主要按钮、系统本身(固定层)
+ *   雾蓝 = 主题色 #95aec5,只属于 Agent(Agent 键、Agent 的理解、Agent 经手的内容)
+ */
+@font-face {
+  font-family: "Inter";
+  src: url("../../assets/fonts/Inter-Variable-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: block;
+}
+
+:root {
+  /* ---------- 舞台(视频画布) ---------- */
+  --stage-bg: #ffffff;
+  --stage-bg-2: #eef1f4;               /* 画布底部的极浅过渡 */
+  --caption-color: #14181d;
+  --caption-size: 72px;                /* 1920×1080 画布上的字幕字号 */
+  --caption-weight: 600;
+  --caption-tracking: -0.01em;
+
+  /* ---------- 主题色的色阶:雾蓝 50–950,500 就是主题色 #95aec5(OKLCH 同一色相,只变明度和彩度) ----------
+   * 壁纸、机身的颜色都从这里取。生成脚本 assets/wallpapers/build.py 里有同一份。 */
+  --mist-50:  #f5f7f9;
+  --mist-100: #e7eef3;
+  --mist-200: #d4e0eb;
+  --mist-300: #bccfe0;
+  --mist-400: #a7bed2;
+  --mist-500: #95aec5;                 /* 主题色 */
+  --mist-600: #7997b4;
+  --mist-700: #5e7f9f;
+  --mist-800: #466888;
+  --mist-900: #32516f;
+  --mist-950: #203b55;
+
+  /* ---------- 壁纸和机身(2026-11-18 第三版):壁纸是用户提供的同一张图的深、浅两种颜色
+   * (assets/wallpapers/wall-user-dark.png、wall-user-light.png),做成深色、浅色两套,等用户比对后选一套。
+   * 旧手机和 GenUI 手机用同一套(只让"有没有应用"这一处不同);朋友的手机用另一套。
+   * 机身是锃亮的抛光钛合金(不是磨砂),颜色跟着壁纸走。 ---------- */
+  --wall-base: #1a1d33;
+  --wall-base-light: #9fb6c6;
+  --body-dark: #59607f;                /* 深色:抛光钛,带一点壁纸的靛蓝 */
+  --body-dark-back: #3a3f5c;
+  --body-light: #c3d5e2;               /* 浅色:抛光钛,壁纸的雾蓝灰 */
+  --body-light-back: #aec4d3;
+
+  /* ---------- 墨黑 ---------- */
+  --ink: #14181d;
+  --text-1: #14181d;
+  --text-2: rgba(20, 24, 29, 0.58);
+  --text-3: rgba(20, 24, 29, 0.38);
+  --text-on-ink: #ffffff;
+  --text-on-ink-2: rgba(255, 255, 255, 0.60);
+  --hairline: rgba(20, 24, 29, 0.08);
+
+  /* ---------- 主题色:雾蓝(只用于 Agent) ---------- */
+  --agent: #95aec5;                    /* 主题色本身:按键、圆点、描边、圆环 */
+  --agent-ink: #4d6f8f;                /* 同色系的深一档:只用于小字,保证在白底上读得清 */
+  --agent-soft: rgba(149, 174, 197, 0.22);
+  --agent-glow: rgba(149, 174, 197, 0.55);
+
+  /* ---------- 屏幕上的文字:深色壁纸上是白字(下面这组);浅色壁纸(.screen.light)上恢复墨黑,见 device.css。
+   * 只在 .screen 里生效,画布上的字幕仍是墨黑 ---------- */
+  --screen-text-1: #ffffff;
+  --screen-text-2: rgba(255, 255, 255, 0.66);
+  --screen-text-3: rgba(255, 255, 255, 0.44);
+  --screen-hairline: rgba(255, 255, 255, 0.16);
+  --screen-agent-ink: #c3d4e4;          /* 雾蓝的小字在深底上用浅一档 */
+
+  /* ---------- 语义色(少用) ---------- */
+  --ok: #34c759;
+  --danger: #ff3b30;
+
+  /* ---------- 玻璃:生成层(系统为用户生成的界面)
+   * 材质由 apple-liquid-glass-webgl 绘制(封装在 design/visual/glass.js,写法 data-glass="card|pill|bar|dock|darkpill|kb")。
+   * 这里只有压在玻璃上的一层很淡的冷白,用来托住文字。2026-11-14 起减淡(初版是 0.34 / 0.26 / 0.14 的纯白,像一层白雾)。
+   * ---------- */
+  --glass-tint-card: rgba(241, 247, 252, 0.15);
+  --glass-tint-pill: rgba(241, 247, 252, 0.13);
+  --glass-tint-bar: rgba(241, 247, 252, 0.07);
+  --glass-tint-dark: rgba(24, 30, 44, 0.24);
+  --glass-tint-kb: rgba(241, 247, 252, 0.30);   /* 系统键盘(2026-11-19 用户:和其他界面一样是液态玻璃);磨砂在 glass.js 的 SCOPE_MATERIAL.kb */
+
+  /* ---------- 实体:固定层(系统本身,永不生成:确认、授权、进行中的事) ---------- */
+  --solid-fill: rgba(20, 24, 29, 0.96);
+  --solid-shadow: 0 30px 80px rgba(20, 24, 29, 0.30);
+
+  /* ---------- 圆角:分两类,各有各的曲线和取值,不要混成一类 ----------
+   * 两类都没有"圆弧接直线":曲线和直边相接处曲率为零。曲线的定义在 design/visual/squircle.js。
+   *
+   * 一、圆角矩形(屏幕、机身、卡片、小组件、应用图标、程序坞、确认界面、照片)
+   *   曲线:四次超椭圆(CSS corner-shape: squircle),写 data-sq。
+   *   取值:约为短边的 37%,最大 40,而且永远不超过短边的 38%,四条直边一定看得见。所以图标 23、卡片/小组件/照片 40、程序坞 37。
+   *   贴着屏幕边的(确认界面)和屏幕圆角同心:圆角 = 屏幕圆角 − 离屏幕边的距离;但仍受 38% 的上限,
+   *   程序坞(高 99)同心要 87,超了上限,所以取 37,仍是圆角矩形,不变成胶囊。
+   *   嵌在别的块里的小块(地图小组件里的"家")同样按自己的短边算:高约 52,取 20。
+   *
+   * 二、胶囊(按钮、条目、输入栏、搜索条、角标、顶部的墨黑胶囊、灵动岛、侧边按键)
+   *   曲线:"连续曲率胶囊"——两端尖处和半圆一样圆,靠近直边时曲率慢慢降到零。写 data-cap(玻璃胶囊写 data-glass="pill|bar|darkpill")。
+   *   CSS 原生画不出这条曲线:元素照常写 border-radius: 999px,外形由 squircle.js 的 clipCapsules() 用 clip-path 精确裁出
+   *   (GenUIGlass.apply / refresh 会自动做)。玻璃库(vendor 里改过的版本)画的是同一条曲线。
+   *   注意 clip-path 会裁掉胶囊自己的外发光;需要外发光的(Agent 键)把光晕放在旁边的元素上。
+   *
+   * 正圆(圆点、面容圆环、触摸圆点、摄像头镜头)不属于这两类,用普通的 50%。 */
+  --r-card: 40px;
+  --r-photo: 40px;
+  --r-widget: 40px;
+  --r-icon: 23px;                      /* 62px 的应用图标:62 × 37% */
+  --r-dock: 37px;                      /* 程序坞高 99:99 × 38% */
+  --r-inset: 20px;                     /* 小组件里的小块,高约 52 */
+  --r-sheet: calc(var(--phone-r-screen) - 10px);   /* 确认界面离屏幕边 10,与屏幕同心(94,远小于短边的 38%) */
+  --r-kb: 34px;                        /* 系统键盘只有上面两个角是圆角:左、右、下三边贴着屏幕边,下面两个角跟着屏幕的圆角 */
+  --r-chip: 999px;                     /* 胶囊:浏览器会收到高度的一半 */
+
+  /* ---------- 间距(手机逻辑像素,屏幕宽 402) ---------- */
+  --margin: 22px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 28px;
+  --s-7: 40px;
+
+  /* ---------- 字体 ---------- */
+  --font-cn: "PingFang SC", system-ui, "Noto Sans SC", "Source Han Sans SC", sans-serif;             /* 界面正文:苹方 */
+  --font-num: -apple-system, "SF Pro Display", "Inter", "PingFang SC", "Noto Sans SC", sans-serif;   /* 数字和拉丁字母:San Francisco */
+  --font-display: "Songti SC", "Noto Serif SC", "Source Han Serif SC", ui-serif, serif;              /* 大标题:宋体,与正文的黑体形成对比 */
+  --font-display-num: ui-serif, "New York", "Songti SC", Georgia, serif;                             /* 大数字:New York */
+
+  --t-display: 400 40px/1.12 var(--font-display);     /* 问候、店名 */
+  --t-number: 400 58px/1 var(--font-display-num);     /* 金额等主数字 */
+  --t-title: 500 18px/1.3 var(--font-cn);
+  --t-body: 400 15px/1.45 var(--font-cn);
+  --t-label: 500 14px/1.3 var(--font-cn);
+  --t-caption: 500 12px/1.3 var(--font-cn);
+
+  /* ---------- 设备:iPhone 16 Pro 的机身比例(2026-11-14 起;初版是 iPhone 16) ---------- */
+  --phone-w: 402px;                    /* 屏幕逻辑尺寸(6.3 英寸) */
+  --phone-h: 874px;
+  --phone-bezel: 7px;                  /* 屏幕四周的黑边(2026-11-14 用户要求再收窄);加中框共 13,机身 428 × 900 */
+  --phone-frame: 6px;                  /* 钛金属中框露在正面的宽度 */
+  --phone-r-screen: 104px;             /* 屏幕的圆角。机身、前玻璃和它同心(2026-11-14 从 68 加大) */
+  --phone-r-glass: calc(var(--phone-r-screen) + var(--phone-bezel));     /* 111 */
+  --phone-r-body: calc(var(--phone-r-glass) + var(--phone-frame));       /* 117 */
+  --phone-depth: 46px;                 /* 机身厚度(比 iPhone 16 Pro 的 8.25 mm 略薄,用户要求);3D 机身用 */
+  --phone-shadow: 0 60px 90px -40px rgba(24, 30, 40, 0.34), 0 30px 50px -30px rgba(24, 30, 40, 0.20);
+  /* GenUI 设备的雾蓝抛光金属(平面画法):手机中框,以及 One More Thing 里同一家族的电脑、平板、手表(device.css) */
+  --metal-genui: linear-gradient(105deg, #c9d6e2 0%, #e6edf3 16%, #b4c5d5 38%, #dbe4ec 62%, #a9bccd 84%, #cfdae4 100%);
+
+  /* ---------- 动效(毫秒;正式时间以拍点为准) ---------- */
+  --ease-glide: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 180ms;
+  --dur-ui: 420ms;
+  --dur-scene: 700ms;
+}
+
+/* ---------- 连续曲率圆角 ----------
+ * 用 CSS 原生的 corner-shape(Chromium 139 起支持):一个元素、一层圆角,边框、阴影、裁切都跟着走。
+ * 圆角矩形写 data-sq 并照常设 border-radius;胶囊写 data-cap。正圆两个都不写。
+ * 两条曲线和玻璃库里的是同一条,玻璃的边缘和 CSS 的描边、裁切重合。 */
+[data-sq]  { corner-shape: squircle; }
+[data-cap] { border-radius: var(--r-chip); }      /* 外形由 clip-path 裁成连续曲率胶囊,见上 */
+
+/* ---------- 玻璃上的淡色(材质本身由库绘制) ---------- */
+[data-glass] { position: relative; }
+[data-glass="card"] { background: var(--glass-tint-card); border-radius: var(--r-card); corner-shape: squircle; }
+[data-glass="dock"] { background: var(--glass-tint-dark); border-radius: var(--r-dock); corner-shape: squircle; }
+[data-glass="pill"] { background: var(--glass-tint-pill); border-radius: var(--r-chip); }
+[data-glass="bar"]  { background: var(--glass-tint-bar);  border-radius: var(--r-chip); }
+[data-glass="darkpill"] { background: var(--glass-tint-dark); border-radius: var(--r-chip); }
+[data-glass="kb"] { background: var(--glass-tint-kb); border-radius: var(--r-kb); corner-shape: squircle; }
+
+/* ---------- 实体:固定层 ---------- */
+.solid { background: var(--solid-fill); color: var(--text-on-ink); box-shadow: var(--solid-shadow); }
+
+/* Agent 经手的内容:主题色细描边(和玻璃边缘是同一条曲线) */
+[data-agent] { box-shadow: inset 0 0 0 1.5px var(--agent), 0 8px 26px var(--agent-soft); }

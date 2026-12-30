@@ -1,0 +1,13 @@
+{
+  "name": "hyperframes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.9.61 preview",
+    "check": "npx --yes hyperframes@0.9.61 check",
+    "render": "node sync-data.mjs && HF_STATIC_DEDUP=off npx --yes hyperframes@0.9.61 render --include-outside-files --output ../out/opening-v15.mp4 --fps 30 --quality high --variables '{\"cap\":4}'",
+    "publish": "npx --yes hyperframes@0.9.61 publish",
+    "render:all": "node sync-data.mjs && for c in 1 2 3; do HF_STATIC_DEDUP=off npx --yes hyperframes@0.9.61 render --include-outside-files --output ../out/opening-v9-cap$c.mp4 --fps 30 --quality high --variables \"{\\\"cap\\\":$c}\" || exit 1; done"
+  },
+  "description": "GenUI 开场视频 · HyperFrames 版"
+}

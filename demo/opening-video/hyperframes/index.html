@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN" data-resolution="landscape" data-composition-variables='[{"id":"cap","type":"number","label":"字幕做法(1 不强调 / 2 居中大字 / 3 逐字浮现、左右交替 / 4 结合三版,用户选定)","default":4}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>GenUI 开场视频 · HyperFrames 版</title>
+    <!-- 画面全部在 genui/film/film.js(两个版本共用,见 ../shared/)。genui/ 下面是指向仓库 design、assets 的链接,内容不在这里另写。 -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./genui/design/visual/vendor/three/build/three.module.js", "three/addons/": "./genui/design/visual/vendor/three/examples/jsm/" } }
+    </script>
+    <style>
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #fff; }
+      #root { position: relative; width: 1920px; height: 1080px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="65.133" data-width="1920" data-height="1080">
+      <div id="film" class="clip" data-start="0" data-duration="65.133" data-track-index="0"></div>
+      <!-- 背景音乐:视频 0 秒 = 音乐 0.566 秒(timeline.synced.json 的 audioOffset),开头淡入 0.3 秒、结尾淡出 1 秒;视频 65.133 秒,不超过音乐长度 -->
+      <audio id="bgm" src="genui/assets/audio/bgm.mp3" data-start="0" data-duration="65.133" data-media-start="0.566" data-fade-in="0.3" data-fade-out="1" data-volume="1" data-track-index="1"></audio>
+    </div>
+    <script>
+      // 根时间线只用来定总长;每一帧的画面由 film.js 按 hf-seek 给的时间画
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 65.133);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module">
+      import { createFilm } from "./genui/film/film.js";
+      // data/:渲染前由 sync-data.mjs 从唯一来源复制的 JSON(HyperFrames 渲染时不带工程外的 JSON)
+      // 2026-11-18 用户选定浅色一套;?theme=dark 可以看深色
+      const q = new URLSearchParams(location.search);
+      const theme = q.get("theme") || "light";
+      // 字幕的做法(2026-11-19 做了三版对比,用户选定第四版"结合"):渲染时 --variables '{"cap":1}',预览时 ?cap=1
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || window.__hfVariables || {};
+      const cap = Number(q.get("cap") || vars.cap || 4);
+      const ready = createFilm(document.getElementById("film"), { mirror: new URL("./data/", location.href).href, theme, cap });
+      window.__film = ready;
+      window.addEventListener("hf-seek", (e) => {
+        e.detail.waitUntil(ready.then((film) => film.renderAt(e.detail.time)));
+      });
+    </script>
+  </body>
+</html>

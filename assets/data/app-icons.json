@@ -1,0 +1,31 @@
+{
+  "note": "开场镜头里旧手机(原样的 iPhone 16 Pro 主屏幕)上的系统应用。图标文件在 assets/icons/ios/<icon>.png(用户做的精细版,2026-11-16 起使用;目录里还有其他应用的 PNG 备用);没有 PNG 时用同名 .svg。圆角由界面统一裁出;settings.png、appstore.png 四周有透明边,渲染时裁掉(写法见 design/visual/styleframes/index.html 的 ICON_CROP)。badge 为 0 表示没有角标。grid 按数组顺序从左到右、从上到下排成 4 列;dock 是底部程序坞,不显示名称。小组件的内容是虚构的,不要换成真实的个人信息。",
+  "columns": 4,
+  "widgets": {
+    "reminders": { "label": "提醒事项", "title": "今天", "count": 3, "items": ["取快递", "交水电费", "给妈妈回电话"] },
+    "maps": { "label": "地图", "place": "家", "city": "北京市" }
+  },
+  "grid": [
+    { "icon": "photos", "name": "照片", "badge": 0 },
+    { "icon": "reminders", "name": "提醒事项", "badge": 0 },
+    { "icon": "clock", "name": "时钟", "badge": 0 },
+    { "icon": "appstore", "name": "App Store", "badge": 0 },
+    { "icon": "settings", "name": "设置", "badge": 0 },
+    { "icon": "calculator", "name": "计算器", "badge": 0 },
+    { "icon": "compass", "name": "指南针", "badge": 0 },
+    { "icon": "voicememos", "name": "语音备忘录", "badge": 0 },
+    { "icon": "watch", "name": "Watch", "badge": 0 },
+    { "icon": "weather", "name": "天气", "badge": 0 },
+    { "icon": "findmy", "name": "查找", "badge": 0 },
+    { "icon": "calendar", "name": "日历", "badge": 0 },
+    { "icon": "mail", "name": "邮件", "badge": 232 },
+    { "icon": "files", "name": "文件", "badge": 0 },
+    { "icon": "passwords", "name": "密码", "badge": 0 }
+  ],
+  "dock": [
+    { "icon": "phone", "name": "电话", "badge": 24 },
+    { "icon": "safari", "name": "Safari", "badge": 0 },
+    { "icon": "messages", "name": "信息", "badge": 104 },
+    { "icon": "music", "name": "音乐", "badge": 0 }
+  ]
+}

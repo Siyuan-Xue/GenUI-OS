@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GenUI · 期末汇报</title>
+  <!-- 汇报用的网页版幻灯片。设计变量、机身、界面、玻璃都取自 design/visual/(唯一来源),这里不另写一套。
+       放映:在仓库根目录起一个本地服务(python3 -m http.server 8000),用 Chrome 打开 http://localhost:8000/slides/web/
+       翻页:→ / 空格 / 翻页笔下一页;← 上一页;F 全屏;P 演讲者视图。说明见 slides/README.md -->
+  <link rel="stylesheet" href="../../design/visual/tokens.css" />
+  <link rel="stylesheet" href="../../design/visual/device.css" />
+  <link rel="stylesheet" href="../../design/visual/screens.css" />
+  <link rel="stylesheet" href="deck.css" />
+  <script type="importmap">
+    { "imports": { "three": "../../design/visual/vendor/three/build/three.module.js", "three/addons/": "../../design/visual/vendor/three/examples/jsm/" } }
+  </script>
+  <script src="../../design/visual/squircle.js"></script>
+  <script src="../../design/visual/statusbar.js"></script>
+  <script src="../../design/visual/vendor/apple-liquid-glass-webgl-2.6.0.iife.js"></script>
+  <script src="../../design/visual/glass.js"></script>
+  <script src="../../design/visual/screens.js"></script>
+</head>
+<body>
+  <div id="viewport"><div id="stage"></div></div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

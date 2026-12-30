@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 393 852" width="393" height="852" preserveAspectRatio="xMidYMid slice">
+<defs>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="-6" dy="-10" stdDeviation="16" flood-color="#1a3426" flood-opacity=".24"/></filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .32  0 0 0 0 .42  0 0 0 0 .36  0 0 0 0.07 0"/></filter>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaede4"/><stop offset="1" stop-color="#dae1cf"/></linearGradient>
+<linearGradient id="g0" gradientTransform="rotate(35 .5 .5)"><stop offset="0" stop-color="#e4e8dc"/><stop offset="1" stop-color="#cad6bf"/></linearGradient>
+<linearGradient id="g1" gradientTransform="rotate(40 .5 .5)"><stop offset="0" stop-color="#c7d4bc"/><stop offset="1" stop-color="#a7bfa0"/></linearGradient>
+<linearGradient id="g2" gradientTransform="rotate(45 .5 .5)"><stop offset="0" stop-color="#9cb798"/><stop offset="1" stop-color="#6d9277"/></linearGradient>
+<linearGradient id="g3" gradientTransform="rotate(50 .5 .5)"><stop offset="0" stop-color="#5f856d"/><stop offset="1" stop-color="#3f6554"/></linearGradient>
+</defs>
+<rect width="393" height="852" fill="url(#bg)"/>
+<circle cx="473" cy="566" r="432" fill="url(#g0)" filter="url(#sh)"/><circle cx="473" cy="566" r="431.25" fill="none" stroke="#fff" stroke-opacity="0.6" stroke-width="1.5"/>
+<circle cx="503" cy="697" r="402" fill="url(#g1)" filter="url(#sh)"/><circle cx="503" cy="697" r="401.25" fill="none" stroke="#fff" stroke-opacity="0.6" stroke-width="1.5"/>
+<circle cx="523" cy="838" r="372" fill="url(#g2)" filter="url(#sh)"/><circle cx="523" cy="838" r="371.25" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="1.5"/>
+<circle cx="533" cy="969" r="332" fill="url(#g3)" filter="url(#sh)"/><circle cx="533" cy="969" r="331.25" fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="1.5"/>
+<rect width="393" height="852" filter="url(#grain)"/>
+</svg>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>论文插图 · 设备外观</title>
+<link rel="stylesheet" href="../../../design/visual/tokens.css">
+<link rel="stylesheet" href="../../../design/visual/device.css">
+<link rel="stylesheet" href="../../../design/visual/screens.css">
+<link rel="stylesheet" href="fig.css">
+<style>
+  #root { width: 1200px; }
+  #stage3d { position: relative; width: 1200px; height: 560px; }
+  #stage3d > canvas, #stage3d > .css3d { position: absolute; inset: 0; }
+  .caps { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; margin-top: 6px; }
+</style>
+</head>
+<body>
+<!-- 图:设备外观。机身来自 design/visual/phone3d.js(浅色一套),屏幕是 screens.js 的界面,写法同 styleframes/stage3d.js -->
+<div id="root"><div id="stage3d"></div><div class="caps"></div></div>
+<script type="importmap">{ "imports": { "three": "../../../design/visual/vendor/three/build/three.module.js", "three/addons/": "../../../design/visual/vendor/three/examples/jsm/" } }</script>
+<script src="../../../design/visual/vendor/apple-liquid-glass-webgl-2.6.0.iife.js"></script>
+<script src="../../../design/visual/squircle.js"></script>
+<script src="../../../design/visual/glass.js"></script>
+<script src="../../../design/visual/statusbar.js"></script>
+<script src="../../../design/visual/screens.js"></script>
+<script src="kit.js"></script>
+<script type="module" src="device3d.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+/* GenUI 的界面(唯一来源):卡片、条目、列表、输入、确认界面、取景画面……的样式。样张和两版视频都用这一份。
+ * 界面上的文字和数据在 assets/data/screens.json,按状态生成界面的是 screens.js。
+ * 设计变量来自 tokens.css,机身和状态栏来自 device.css,先引入那两个。 */
+
+.live { position: absolute; top: 11px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); left: 50%; height: 37px; transform: translateX(-50%); padding: 0 18px 0 14px; border-radius: var(--r-chip); font: var(--t-caption); white-space: nowrap; display: flex; gap: 8px; align-items: center; z-index: 6; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: #6ee7a0; }
+.body { position: absolute; inset: 70px var(--margin) 28px; display: flex; flex-direction: column; gap: 14px; }
+
+.card { padding: 20px 20px 18px; min-height: 104px; display: flex; flex-direction: column; justify-content: center; }
+.t { font: var(--t-title); letter-spacing: -0.005em; }
+.d { font: 400 14px/1.45 var(--font-cn); color: var(--text-2); margin-top: 4px; }
+.btns { display: flex; gap: 10px; margin-top: 16px; }
+.btn { padding: 10px 18px; font: var(--t-label); border-radius: var(--r-chip); }
+.btn.pri { background: #fff; color: var(--ink); }   /* 深色壁纸上,主要按钮是白色实心 */
+.screen.light .btn.pri { background: var(--ink); color: #fff; }   /* 浅色壁纸上是墨黑实心 */
+.screen.light .wave path { stroke: var(--mist-700); }
+.screen.light .dim { background: rgba(244, 246, 248, .5); }
+.screen.light .touch { background: rgba(28, 32, 38, .3); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .6); }
+.screen.light .touch i { border-color: rgba(28, 32, 38, .4); }
+.cta { text-align: center; padding: 18px; font: 500 16px/1 var(--font-cn); }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.chips > .spark { margin: 0 4px 0 2px; }    /* 系统的理解:一个雾蓝圆点后面跟几个条目,不写说明文字 */
+.chip { padding: 9px 15px; font: var(--t-label); }
+/* 订票的理解条目稍紧一些:写了"只看下午三点到四点起飞的"之后有四个条目,仍排在一行(2026-12-19) */
+.chips.tight { gap: 6px; }
+.chips.tight .chip { padding: 9px 11px; }
+.spark { width: 9px; height: 9px; border-radius: 50%; background: var(--agent); box-shadow: 0 0 0 3px var(--agent-soft); flex: none; }
+.grow { flex: 1; }
+.ask { display: flex; align-items: center; gap: 12px; padding: 18px 20px; color: var(--text-2); font: 400 16px/1 var(--font-cn); }
+/* 按住 Agent 键时:说的话逐字出现,下面一条雾蓝声波线(代替意图入口) */
+.spoken { font: 500 24px/1.3 var(--font-cn); letter-spacing: .01em; color: var(--text-1); padding: 0 6px 6px; }
+.caret { display: inline-block; width: 2px; height: 24px; margin-left: 3px; vertical-align: -4px; background: var(--agent); }
+.wave { display: block; width: 100%; height: 52px; }
+.wave path { fill: none; stroke: var(--agent); stroke-width: 2.4; stroke-linejoin: round; }
+.hello { font: var(--t-display); letter-spacing: 0.02em; margin: 30px 0 4px; }
+.date { font: var(--t-label); color: var(--text-2); }
+
+.list { padding: 4px 20px; }
+.rowi { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
+.rowi + .rowi { border-top: 1px solid var(--hairline); }
+.time { font: 500 21px/1.15 var(--font-num); letter-spacing: -0.01em; }
+.price { font: 500 19px/1 var(--font-num); letter-spacing: -0.01em; white-space: nowrap; }
+.price small { font: 400 12px/1 var(--font-cn); color: var(--text-2); margin-left: 2px; }
+.tag { font: var(--t-caption); color: var(--agent-ink); margin-top: 5px; }
+
+/* 固定层:确认(面容) */
+.dim { position: absolute; inset: 0; background: rgba(6, 9, 26, .45); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); z-index: 2; }
+.sheet { position: absolute; left: 10px; right: 10px; bottom: 10px; padding: 34px 26px 30px; text-align: center; border-radius: var(--r-sheet); background: var(--ink); color: var(--text-on-ink); z-index: 3; box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 30px 80px rgba(0, 0, 0, .5); }
+.sheet .lbl { font: var(--t-caption); color: var(--text-on-ink-2); letter-spacing: .14em; }
+.amount { font: var(--t-number); letter-spacing: -0.01em; margin: 16px 0 12px; }
+.amount sup { font: 400 26px/1 var(--font-num); vertical-align: 22px; margin-right: 4px; }
+.sheet .d { color: var(--text-on-ink-2); }
+.face { width: 76px; height: 76px; margin: 30px auto 14px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px var(--agent), 0 0 26px var(--agent-soft); }
+.face svg { width: 38px; height: 38px; }
+
+/* 取景画面:实拍短视频的位置(assets/video/s5-faucet.mp4)。样张里显示占位条纹 */
+.vf { height: 344px; position: relative; overflow: hidden; border-radius: var(--r-photo); background: repeating-linear-gradient(135deg, #e3e8ed 0 14px, #d8dfe6 14px 28px); }
+.vf video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+.ring { position: absolute; left: 214px; top: 125px; width: 60px; height: 60px; border-radius: 50%; border: 2.5px solid #fff; box-shadow: 0 0 0 1.5px var(--agent), 0 0 22px var(--agent-glow); z-index: 2; }
+.ring::after { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .6); }
+
+/* 轻按 · 写:底部升起的输入栏 */
+.ask.fb { color: var(--text-1); font-weight: 500; }
+.ask.fb .caret { height: 18px; vertical-align: -3px; }
+
+/* 确认完成:面容圆环里换成对勾 */
+.face.ok { box-shadow: inset 0 0 0 2px #fff, 0 0 26px var(--agent-soft); }
+
+/* 旅行分账(S7):我的手机是环形图 + 四个人的结算;朋友的手机没有环形图,三行大字 */
+.share-h { font: var(--t-display); letter-spacing: 0.02em; margin: 18px 0 2px; }
+.donut { display: flex; align-items: center; gap: 18px; padding: 18px 20px; }
+.donut svg { width: 124px; height: 124px; flex: none; }
+.donut .sum { font: 500 30px/1 var(--font-num); letter-spacing: -0.01em; }
+.donut .sum small { display: block; font: 400 13px/1.4 var(--font-cn); color: var(--text-2); margin-top: 6px; }
+.settle { font: 500 16px/1 var(--font-num); white-space: nowrap; }
+.big .rowi { padding: 24px 0; }
+.big .t { font: 500 26px/1.2 var(--font-cn); }
+.big .settle { font: 500 26px/1 var(--font-num); }
+
+/* 点屏幕:44px 的半透明白色圆点,按下时缩小到 0.85 并向外扩散一圈(按 Agent 键、拿手机用 3D 的手,点屏幕用圆点) */
+.touch { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(255, 255, 255, .42); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .8), 0 4px 14px rgba(0, 0, 0, .35); z-index: 9; opacity: 0; pointer-events: none; }
+.touch i { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .7); }
+/* Agent 完成理解:一圈雾蓝细环向外扩散 */
+.burst { position: absolute; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 2px solid var(--agent); box-shadow: 0 0 18px var(--agent-glow); z-index: 9; opacity: 0; pointer-events: none; }
+
+/* 菜单(2026-12-19 用户:视频里这个画面很短,元素越简约越好):一张卡片三道菜,每道菜名、价格,下面一句为你写的提示(胶囊)。
+ * 胶囊是浅底,压在深色壁纸上也读得清;"猜你喜欢"雾蓝实心;避雷的菜名和价格变淡,提示是浅红底红字 */
+.menu-list .rowi { padding: 16px 0; }
+.menu-list .rowi .main { flex: 1; min-width: 0; }
+.menu-list .rowi .hd { display: flex; justify-content: space-between; align-items: baseline; }
+.menu-list .rowi .t { font: 500 21px/1.25 var(--font-cn); }
+.menu-list .rowi .price { font-size: 20px; }
+/* 外面包一层:胶囊的外形是裁出来的,光晕(drop-shadow)要加在外层才不会被裁掉 */
+.menu-list .mnote-w { display: inline-block; margin-top: 10px; transform-origin: 0 50%; }
+.menu-list .mnote { display: inline-block; padding: 7px 14px; font: 500 16px/1.2 var(--font-cn); color: var(--agent-ink); background: rgba(255, 255, 255, .82); }
+.menu-list .rowi.pick .mnote { color: #fff; background: var(--mist-700); }
+.menu-list .rowi.avoid .mnote { color: var(--danger); background: rgba(255, 241, 239, .92); }
+.menu-list .rowi.avoid .hd { opacity: .42; }
+
+/* 系统键盘(轻按 Agent 键后弹出;2026-11-19 按用户意见改成液态玻璃):和 GenUI 其他界面同一种玻璃,整块一层。
+ * 左、右、下三边贴着屏幕边、没有缝:玻璃向左右各多出 30、向下多出 60,边缘的高光被屏幕裁掉,下面两个角就是屏幕自己的圆角;
+ * 只有上面两个角是圆角(--r-kb)。按键是压在玻璃上的白色圆角矩形,字是墨黑;发送键是雾蓝(交给 Agent)。
+ * 键盘在屏幕上单独一层(.kbov,data-glass-scope="kb"),不跟着界面重建,玻璃也只画在这一层,盖得住下面的界面 */
+.kbov { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+.kbov .kb { position: absolute; left: -30px; right: -30px; bottom: -60px; padding: 12px 38px 102px; color: var(--text-1);
+  display: flex; flex-direction: column; gap: 8px; }
+.kbin { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 6px 0 16px; margin-bottom: 4px; border-radius: 24px;
+  background: rgba(255, 255, 255, .72); box-shadow: 0 1px 2px rgba(20, 24, 29, .06); font: 500 17px/1 var(--font-cn); white-space: nowrap; overflow: hidden; }
+.kbin .ft { flex: 0 1 auto; overflow: hidden; }
+.kbin .caret { height: 20px; vertical-align: middle; margin-left: -6px; }
+.kbin .go { margin-left: auto; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--agent); color: #fff; display: grid; place-items: center; transition: none; }
+.kbin .go.on { transform: scale(.86); background: var(--mist-600); }
+.kb .kr { display: flex; gap: 6px; justify-content: center; }
+.kb .kr.r2 { padding: 0 17px; }
+.kb .k { flex: 1; height: 42px; border-radius: 12px; corner-shape: squircle; background: rgba(255, 255, 255, .66); color: var(--text-1);
+  box-shadow: 0 1px 1.5px rgba(20, 24, 29, .12); display: grid; place-items: center; font: 400 21px/1 var(--font-num); }
+.kb .k.fn { flex: 1.35; background: rgba(255, 255, 255, .34); color: rgba(20, 24, 29, .75); }
+.kb .k.w { flex: 2; font: 500 15px/1 var(--font-num); }
+.kb .k.sp { flex: 5.4; font: 400 15px/1 var(--font-cn); color: var(--text-2); }
+.kb .k.on { background: #fff; transform: scale(.93); }
+
+/* 系统提示"已记住"(你想改什么):这次修改记进用户偏好,以后都照这样。系统本身的东西,墨黑实体 */
+.memo { position: absolute; left: 50%; bottom: 104px; transform: translateX(-50%); z-index: 7; display: flex; align-items: center; gap: 8px;
+  padding: 0 18px 0 14px; height: 42px; border-radius: var(--r-chip); background: var(--solid-fill); color: #fff; font: 500 14px/1 var(--font-cn); white-space: nowrap;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 12px 30px rgba(10, 16, 30, .3); }
+.memo svg { flex: none; }
+
+/* ---------- 同一个例子在别的设备上(2026-12-19,汇报 One More Thing 的全家桶) ----------
+ * 电脑、平板、手表上读的一方的界面,和眼镜镜片里的一条提示。卡片、条目、按钮、理解条目和手机是同一套,只是排法随屏幕变:
+ *   电脑、平板:理解条目 → 一张大卡片(第一条,标题用宋体)→ 两张并排的小卡片 → 底部墨黑按钮。电脑上居中一栏,两边留白
+ *   手表:右上角时间,一张卡片(一条),一颗按钮
+ *   眼镜:镜片里一块淡淡的提示,一个雾蓝圆点和一条
+ * 生成它们的是 screens.js 的 exampleOn(),数据同样来自 screens.json 的 examples。 */
+.ex { position: absolute; display: flex; flex-direction: column; gap: 16px; }
+.ex .card { min-height: 0; justify-content: flex-start; }
+.ex .card .time { font: var(--t-label); color: var(--text-2); letter-spacing: .02em; }
+.ex .hero { padding: 30px 30px 28px; }
+.ex .hero .t { font: var(--t-display); letter-spacing: .02em; margin-top: 14px; }
+.ex .hero .tag { font: 500 15px/1.3 var(--font-cn); margin-top: 12px; }
+.ex .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ex .pair .card { padding: 22px 22px 20px; }
+.ex .pair .t { margin-top: 8px; }
+.ex .cta { margin-top: auto; }
+.ex.desk { inset: 84px 300px 60px; gap: 18px; }
+.ex.desk .hero { padding: 34px 34px 32px; }
+.ex.desk .hero .t { font-size: 46px; }
+.ex.desk .cta, .ex.tab .cta { align-self: center; width: 300px; }
+.ex.tab { inset: 78px 34px 40px; }
+/* 状态栏让开屏幕的大圆角(圆角和机身同心,见 device.css) */
+.screen.mac .status .tm { left: 64px; width: auto; top: 18px; font-size: 15px; }
+.screen.mac .status .ic { right: 64px; top: 21px; }
+.screen.tab .status .tm { left: 62px; width: auto; top: 22px; font-size: 16px; }
+.screen.tab .status .ic { right: 62px; top: 25px; }
+/* 手表 */
+.screen.watch .wt { position: absolute; top: 18px; right: 44px; font: 600 16px/1 var(--font-num); letter-spacing: -0.01em; }
+.ex.watch { inset: 42px 12px 14px; gap: 9px; }
+.ex.watch .card { padding: 13px 15px 12px; border-radius: 30px; }
+.ex.watch .card .time { font: 500 12px/1.2 var(--font-cn); letter-spacing: 0; }
+.ex.watch .t { font: 600 18px/1.25 var(--font-cn); margin-top: 3px; }
+.ex.watch .tag { font: 500 11px/1.3 var(--font-cn); margin-top: 3px; white-space: nowrap; }
+.ex.watch .cta { padding: 12px 10px; font: 500 14px/1 var(--font-cn); }
+/* 眼镜:镜片里的一条提示 */
+.ex.hud { inset: 0; align-items: center; justify-content: center; }
+.ex.hud { padding-top: 10px; }
+.hud { display: flex; align-items: flex-start; gap: 7px; padding: 9px 13px 9px 10px; border-radius: 16px; corner-shape: squircle;
+  background: rgba(250, 252, 254, .5); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 0 20px rgba(149, 174, 197, .6); color: var(--ink); }
+.hud .spark { margin-top: 3px; }
+.hud .time { font: 500 10.5px/1.2 var(--font-cn); color: var(--agent-ink); }
+.hud .t { font: 600 14px/1.25 var(--font-cn); margin-top: 2px; white-space: nowrap; }
+.hud .tag { font: 500 10.5px/1.2 var(--font-cn); color: var(--agent-ink); margin-top: 2px; white-space: nowrap; }

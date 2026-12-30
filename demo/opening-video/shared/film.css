@@ -1,0 +1,50 @@
+/* 开场视频的画布和画布上的东西(字幕、标签、字标、淡出)。两个版本共用。手机和屏幕见 film.js。 */
+@font-face { font-family: "GenUI Inter"; src: url("../assets/fonts/Inter-Variable-latin.woff2") format("woff2"); font-weight: 100 900; }
+
+.film { position: relative; width: 1920px; height: 1080px; overflow: hidden; color: var(--ink);
+  background: linear-gradient(180deg, var(--stage-bg) 0%, var(--stage-bg-2) 100%); -webkit-font-smoothing: antialiased; }
+.film > canvas, .film > .css3d { position: absolute; inset: 0; }
+/* S8 我见你所见:手机背后的实景(2026-12-19,见 film.js 的 seebg)。字幕那一侧留白,往手机那一侧化开;视频虚一点,像相机对焦在手机上 */
+.film .seebg { position: absolute; inset: 0; overflow: hidden; opacity: 0; display: none; pointer-events: none;
+  -webkit-mask-image: linear-gradient(var(--see-dir, 90deg), transparent 0, transparent 470px, rgba(0, 0, 0, .9) 930px, #000 1120px);
+  mask-image: linear-gradient(var(--see-dir, 90deg), transparent 0, transparent 470px, rgba(0, 0, 0, .9) 930px, #000 1120px); }
+.film .seebg video { position: absolute; object-fit: cover; filter: blur(7px) saturate(.92) brightness(1.04); }
+
+/* 字幕有三种做法,做三版对比(2026-11-19,见 film.js 开头的 cap;画布上加 class cap1 / cap2 / cap3):
+ * 第一版:左侧 56px、墨黑,不强调关键词。
+ * 第二版:暖场视频没有任何讲解,观众要先读到字再看演示。每句先在画面正中大字出现(后面的画面虚化、蒙一层白),
+ *   停一下,再缩小、移到左侧(S11 移到上方),画面恢复清楚,演示开始。64px(居中时约 93px)、600 字重、墨黑,最多两行;
+ *   关键词(字幕里用 [ ] 标出)是雾蓝的深一档,底下一道划过的雾蓝底色。左侧从 100 起、宽 720,手机不越过 830。
+ * 第三版:60px,逐字浮现(每个字一个 .ch),关键词随后变成雾蓝(颜色由 film.js 逐帧算);手机在左侧时字幕在右侧(从 1130 起)。
+ * 第四版(用户选定):同第三版的字,换边少;S2 一句先全屏大字、背后虚化(.veil),再缩到左侧 */
+.film .cap { position: absolute; left: 100px; top: 540px; width: 720px; font: 600 64px/1.3 var(--font-cn); letter-spacing: -0.005em; opacity: 0; will-change: transform, opacity; transform-origin: 0 50%; }
+.film .cap.top { left: 0; right: 0; width: auto; top: 112px; text-align: center; transform-origin: 50% 50%; }
+.film .cap em { font-style: normal; color: var(--mist-800); background: linear-gradient(transparent 64%, rgba(149, 174, 197, .42) 64%, rgba(149, 174, 197, .42) 92%, transparent 92%) no-repeat 0 0 / var(--mk, 0%) 100%; }
+.film .cap { white-space: nowrap; }     /* 每行不折(换行只在 '|' 处);最长一行"你是否真的需要这些APP？"约 12 个字宽 */
+.film.cap1 .cap { left: 130px; width: 690px; font: 600 56px/1.32 var(--font-cn); }
+.film.cap2 .cap, .film.cap3 .cap, .film.cap4 .cap { font-size: 60px; }
+.film.cap1 .cap.top { left: 0; width: auto; }
+.film.cap1 .cap em { color: inherit; background: none; }
+.film.cap3 .cap.r, .film.cap4 .cap.r { left: 1130px; }
+.film .ch { display: inline-block; will-change: transform, opacity, filter; }
+.film .veil { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: rgba(250, 251, 252, .66); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+
+/* S7:从我的手机飞到朋友手机的那张卡片(深色玻璃,白字) */
+.film .flycard { position: absolute; width: 300px; padding: 26px 28px; border-radius: 40px; corner-shape: squircle; color: #fff; opacity: 0;
+  background: rgba(30, 42, 92, .62); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), 0 24px 60px rgba(10, 16, 40, .35); }
+.film .flycard .t { font: 500 26px/1.2 var(--font-cn); }
+.film .flycard .d { font: 400 17px/1.4 var(--font-cn); color: rgba(255, 255, 255, .7); margin-top: 6px; }
+
+/* 画布上的雾蓝细环(手机相碰) */
+.film .sburst { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 2.5px solid var(--agent); box-shadow: 0 0 24px var(--agent-glow); opacity: 0; }
+
+/* S12:用户设计的 GenUI 标志和一句话(与幻灯片封面、结尾同一尺寸与字体) */
+.film .word { position: absolute; left: 0; right: 0; top: 348px; text-align: center; opacity: 0; will-change: transform, opacity, filter; }
+.film .word svg { display: inline-block; height: 250px; width: auto; vertical-align: top; }
+/* 2026-12-19 标语改成"一切皆生成",跟幻灯片封面一样用粗一点的墨黑大字 */
+.film .tagline { position: absolute; left: 0; right: 0; top: 650px; text-align: center; font: 600 62px/1.3 var(--font-display); letter-spacing: .24em; text-indent: .24em; color: var(--ink); opacity: 0; }
+.film .fade { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+
+/* 3D 机身上的屏幕:内容放在 .lay 里换,玻璃画布和 Agent 的光留在 .screen 上 */
+.film .screen > .lay { position: absolute; inset: 0; }
